@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Devs — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --dark:#0D0B08;
+  --dark2:#1A1712;
+  --dark3:#2A261F;
+  --cream:#F5EDD6;
+  --cream2:#FAF4E8;
+  --text:#E8DFC8;
+  --muted:#9A9080;
+  --red:#8B2020;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:rgba(13,11,8,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  color:var(--gold);
+  letter-spacing:0.08em;
+}
+.nav-logo span{color:var(--cream)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:0.85rem;letter-spacing:0.12em;
+  text-decoration:none;text-transform:uppercase;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:var(--gold);color:var(--dark);
+  border:none;padding:0.6rem 1.4rem;
+  font-family:'DM Sans',sans-serif;font-size:0.8rem;
+  font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+}
+.nav-cta:hover{background:var(--gold-light)}
+.cart-btn{
+  position:relative;background:transparent;
+  border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);padding:0.6rem 1rem;
+  font-size:0.85rem;cursor:pointer;
+  display:flex;align-items:center;gap:0.5rem;
+  transition:all 0.3s;
+}
+.cart-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.1)}
+.cart-count{
+  background:var(--gold);color:var(--dark);
+  border-radius:50%;width:18px;height:18px;
+  font-size:0.7rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:8rem 4rem 4rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(139,32,32,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 30% 30%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    var(--dark);
+}
+.hero-pattern{
+  position:absolute;inset:0;opacity:0.03;
+  background-image:repeating-linear-gradient(
+    45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 40px
+  );
+}
+.hero-content{position:relative;z-index:2;max-width:55%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid rgba(201,168,76,0.4);
+  padding:0.35rem 1rem;margin-bottom:2rem;
+  font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,5.5rem);
+  line-height:1.05;
+  font-weight:700;
+  margin-bottom:1.5rem;
+}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-desc{
+  color:var(--muted);font-size:1.05rem;
+  line-height:1.8;max-width:480px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;align-items:center}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  border:none;padding:0.9rem 2.2rem;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-secondary{
+  background:transparent;color:var(--cream);
+  border:1px solid rgba(232,223,200,0.3);
+  padding:0.9rem 2.2rem;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+}
+.btn-secondary:hover{border-color:var(--cream);background:rgba(232,223,200,0.05)}
+.hero-image{
+  position:absolute;right:0;top:0;bottom:0;
+  width:48%;
+  background:linear-gradient(135deg, var(--dark2) 0%, var(--dark3) 100%);
+  overflow:hidden;
+}
+.hero-image-inner{
+  width:100%;height:100%;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 60%, rgba(139,32,32,0.3) 0%, transparent 70%),
+    linear-gradient(180deg, var(--dark) 0%, transparent 30%, transparent 70%, var(--dark) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:8rem;
+}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid rgba(201,168,76,0.15);
+}
+.stat-item{}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;color:var(--gold);font-weight:600;
+}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem}
+
+/* MARQUEE */
+.marquee-strip{
+  background:var(--gold);
+  padding:0.7rem 0;overflow:hidden;
+  white-space:nowrap;
+}
+.marquee-inner{
+  display:inline-block;
+  animation:marquee 20s linear infinite;
+}
+.marquee-inner span{
+  font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--dark);font-weight:500;padding:0 2rem;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* MENU SECTION */
+.section{padding:6rem 4rem}
+.section-header{margin-bottom:4rem}
+.section-eyebrow{
+  font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:700;
+  line-height:1.2;
+}
+.section-title em{color:var(--gold);font-style:italic}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:0.5rem;margin-bottom:3rem;flex-wrap:wrap}
+.cat-tab{
+  background:transparent;border:1px solid rgba(201,168,76,0.2);
+  color:var(--muted);padding:0.5rem 1.3rem;
+  font-family:'DM Sans',sans-serif;font-size:0.8rem;
+  letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
+  transition:all 0.3s;
+}
+.cat-tab.active,.cat-tab:hover{
+  background:var(--gold);color:var(--dark);border-color:var(--gold);
+}
+
+/* MENU GRID */
+.menu-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;
+  background:rgba(201,168,76,0.1);
+}
+.menu-card{
+  background:var(--dark2);padding:2rem;
+  position:relative;overflow:hidden;
+  transition:all 0.4s;cursor:pointer;
+}
+.menu-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  opacity:0;transition:opacity 0.4s;
+}
+.menu-card:hover::before{opacity:1}
+.menu-card:hover{background:var(--dark3)}
+.card-emoji{font-size:2.5rem;margin-bottom:1.2rem;display:block}
+.card-category{
+  font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.5rem;
+}
+.card-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:600;
+  margin-bottom:0.5rem;color:var(--cream);
+}
+.card-desc{
+  font-size:0.82rem;color:var(--muted);
+  line-height:1.7;margin-bottom:1.5rem;
+}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--gold);
+}
+.add-btn{
+  background:transparent;border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;cursor:pointer;transition:all 0.3s;
+}
+.add-btn:hover{background:var(--gold);color:var(--dark)}
+.badge{
+  position:absolute;top:1rem;right:1rem;
+  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.25rem 0.6rem;
+}
+.badge-chef{background:rgba(139,32,32,0.8);color:#FFB3B3;border:1px solid rgba(139,32,32,1)}
+.badge-new{background:rgba(15,95,75,0.8);color:#A0EED3;border:1px solid rgba(15,95,75,1)}
+.badge-pop{background:rgba(100,60,5,0.8);color:#FAC775;border:1px solid rgba(132,80,10,1)}
+
+/* FEATURED BANNER */
+.featured-banner{
+  margin:0 4rem;
+  background:var(--dark2);
+  border:1px solid rgba(201,168,76,0.2);
+  padding:3rem 4rem;
+  display:flex;align-items:center;gap:4rem;
+  position:relative;overflow:hidden;
+}
+.featured-banner::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg, var(--gold) 0%, var(--red) 100%);
+}
+.featured-text{flex:1}
+.featured-tag{
+  font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--red);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.featured-tag::before{content:'★';color:var(--gold)}
+.featured-title{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;margin-bottom:1rem;
+}
+.featured-desc{color:var(--muted);line-height:1.8;max-width:500px}
+.featured-price-box{text-align:center}
+.featured-price{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;color:var(--gold);font-weight:700;
+}
+.featured-price-label{font-size:0.75rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase}
+
+/* CHEF SECTION */
+.chef-section{
+  padding:6rem 4rem;
+  background:var(--dark2);
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+}
+.chef-portrait{
+  aspect-ratio:3/4;max-height:500px;
+  background:var(--dark3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;
+  border:1px solid rgba(201,168,76,0.1);
+  position:relative;
+}
+.chef-portrait::after{
+  content:'';position:absolute;
+  bottom:-12px;right:-12px;
+  width:100%;height:100%;
+  border:1px solid rgba(201,168,76,0.15);
+  z-index:-1;
+}
+.chef-quote{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-style:italic;
+  line-height:1.6;color:var(--cream);
+  margin-bottom:2rem;padding-left:1.5rem;
+  border-left:2px solid var(--gold);
+}
+.chef-sig{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.1rem}
+.chef-role{font-size:0.75rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.3rem}
+
+/* TESTIMONIALS */
+.testimonials{padding:6rem 4rem;background:var(--dark)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:3rem;background:rgba(201,168,76,0.1)}
+.testi-card{background:var(--dark2);padding:2rem}
+.stars{color:var(--gold);font-size:0.85rem;letter-spacing:0.1em;margin-bottom:1rem}
+.testi-text{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:1rem;
+  line-height:1.7;margin-bottom:1.5rem;color:var(--cream);
+}
+.testi-author{font-size:0.8rem;color:var(--muted);letter-spacing:0.08em}
+
+/* RESERVATION */
+.reservation{
+  padding:6rem 4rem;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+    var(--dark2);
+  text-align:center;
+}
+.res-form{
+  max-width:640px;margin:3rem auto 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:rgba(201,168,76,0.15);
+}
+.res-form input,.res-form select{
+  background:var(--dark2);color:var(--cream);
+  border:none;padding:1rem 1.2rem;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  width:100%;outline:none;
+}
+.res-form input::placeholder{color:var(--muted)}
+.res-form select{color:var(--muted)}
+.res-form select option{background:var(--dark2)}
+.res-submit{
+  grid-column:1/-1;
+  background:var(--gold);color:var(--dark);
+  border:none;padding:1.1rem;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;width:100%;
+}
+.res-submit:hover{background:var(--gold-light)}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  border-top:1px solid rgba(201,168,76,0.15);
+  padding:4rem;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:1rem}
+.footer-tagline{font-size:0.85rem;color:var(--muted);line-height:1.7}
+.footer-col h4{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:0.6rem}
+.footer-col ul a{font-size:0.85rem;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.footer-col ul a:hover{color:var(--cream)}
+.footer-bottom{
+  grid-column:1/-1;
+  border-top:1px solid rgba(201,168,76,0.1);
+  padding-top:2rem;margin-top:1rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:0.78rem;color:var(--muted)}
+
+/* CART PANEL */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);
+  z-index:200;display:none;
+}
+.cart-overlay.open{display:block}
+.cart-panel{
+  position:fixed;top:0;right:0;bottom:0;
+  width:400px;background:var(--dark2);
+  border-left:1px solid rgba(201,168,76,0.2);
+  z-index:201;display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform 0.4s ease;
+}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{
+  padding:1.5rem 2rem;
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cart-header h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--cream);
+}
+.cart-close{
+  background:transparent;border:none;
+  color:var(--muted);font-size:1.3rem;
+  cursor:pointer;transition:color 0.3s;
+}
+.cart-close:hover{color:var(--cream)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-item{
+  display:flex;gap:1rem;align-items:center;
+  padding:1rem 0;border-bottom:1px solid rgba(201,168,76,0.08);
+}
+.cart-item-emoji{font-size:1.8rem}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:0.9rem;color:var(--cream);margin-bottom:0.2rem}
+.cart-item-price{font-size:0.85rem;color:var(--gold)}
+.cart-item-qty{
+  display:flex;align-items:center;gap:0.5rem;
+}
+.qty-btn{
+  background:transparent;border:1px solid rgba(201,168,76,0.2);
+  color:var(--gold);width:24px;height:24px;
+  cursor:pointer;font-size:0.85rem;transition:all 0.2s;
+}
+.qty-btn:hover{background:var(--gold);color:var(--dark)}
+.cart-footer{
+  padding:1.5rem 2rem;
+  border-top:1px solid rgba(201,168,76,0.15);
+}
+.cart-total{
+  display:flex;justify-content:space-between;
+  margin-bottom:1.2rem;
+}
+.cart-total span:first-child{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.cart-total-price{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold)}
+.checkout-btn{
+  width:100%;background:var(--gold);color:var(--dark);
+  border:none;padding:1rem;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+}
+.checkout-btn:hover{background:var(--gold-light)}
+.empty-cart{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:0.9rem}
+
+/* Notification */
+.notif{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--gold);color:var(--dark);
+  padding:0.8rem 2rem;font-size:0.85rem;font-weight:500;
+  z-index:300;transition:transform 0.4s ease;
+  pointer-events:none;
+}
+.notif.show{transform:translateX(-50%) translateY(0)}
+
+/* ANIMATE IN */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{opacity:0;animation:fadeUp 0.7s ease forwards}
+.fade-up:nth-child(1){animation-delay:0.1s}
+.fade-up:nth-child(2){animation-delay:0.2s}
+.fade-up:nth-child(3){animation-delay:0.3s}
+.fade-up:nth-child(4){animation-delay:0.4s}
+.fade-up:nth-child(5){animation-delay:0.5s}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:6rem 1.5rem 3rem}
+  .hero-content{max-width:100%}
+  .hero-image{display:none}
+  .section{padding:4rem 1.5rem}
+  .menu-grid{grid-template-columns:1fr}
+  .featured-banner{margin:0 1.5rem;flex-direction:column;gap:2rem}
+  .chef-section{padding:4rem 1.5rem;grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .testimonials{padding:4rem 1.5rem}
+  .reservation{padding:4rem 1.5rem}
+  .res-form{grid-template-columns:1fr}
+  footer{padding:3rem 1.5rem;grid-template-columns:1fr 1fr}
+  .cart-panel{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Divine <span>Devs</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#chef">Our Chef</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reserve">Reservations</a></li>
+  </ul>
+  <div style="display:flex;gap:0.75rem;align-items:center">
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="nav-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Book a Table</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">Est. 2019 — Chennai, Tamil Nadu</div>
+    <h1 class="fade-up">Where Code<br>Meets <em>Cuisine</em></h1>
+    <p class="hero-desc fade-up">An intimate dining experience crafted by culinary architects. Every dish is a masterpiece — debugged to perfection, deployed with passion.</p>
+    <div class="hero-actions fade-up">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+      <button class="btn-secondary" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+    </div>
+    <div class="hero-stats fade-up">
+      <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Years of Craft</div></div>
+      <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Guest Rating</div></div>
+      <div class="stat-item"><div class="stat-num">80+</div><div class="stat-label">Signature Dishes</div></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner">🍽️</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Fine Dining</span><span>•</span>
+    <span>Chef's Table</span><span>•</span>
+    <span>Private Events</span><span>•</span>
+    <span>Curated Wine List</span><span>•</span>
+    <span>Farm to Fork</span><span>•</span>
+    <span>Tamil Fusion</span><span>•</span>
+    <span>Seasonal Menu</span><span>•</span>
+    <span>Fine Dining</span><span>•</span>
+    <span>Chef's Table</span><span>•</span>
+    <span>Private Events</span><span>•</span>
+    <span>Curated Wine List</span><span>•</span>
+    <span>Farm to Fork</span><span>•</span>
+    <span>Tamil Fusion</span><span>•</span>
+    <span>Seasonal Menu</span><span>•</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="section-header">
+    <p class="section-eyebrow">The Menu</p>
+    <h2 class="section-title">Crafted with <em>intention</em></h2>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="cat-tab" onclick="filterMenu('starters', this)">Starters</button>
+    <button class="cat-tab" onclick="filterMenu('mains', this)">Mains</button>
+    <button class="cat-tab" onclick="filterMenu('desserts', this)">Desserts</button>
+    <button class="cat-tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menu-grid">
+
+    <div class="menu-card" data-cat="starters">
+      <span class="badge badge-chef">Chef's Pick</span>
+      <span class="card-emoji">🦞</span>
+      <div class="card-category">Starter</div>
+      <div class="card-name">Lobster Bisque</div>
+      <div class="card-desc">Velvety bisque of fresh lobster, saffron cream, and a whisper of cognac, served with artisan brioche.</div>
+      <div class="card-footer">
+        <span class="card-price">₹1,850</span>
+        <button class="add-btn" onclick="addToCart('Lobster Bisque',1850)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="starters">
+      <span class="badge badge-new">New</span>
+      <span class="card-emoji">🥗</span>
+      <div class="card-category">Starter</div>
+      <div class="card-name">Mango Burrata</div>
+      <div class="card-desc">Alphonso mango, creamy burrata, microgreens, and a tangy tamarind vinaigrette — a South Indian reinvention.</div>
+      <div class="card-footer">
+        <span class="card-price">₹980</span>
+        <button class="add-btn" onclick="addToCart('Mango Burrata',980)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="mains">
+      <span class="badge badge-pop">Popular</span>
+      <span class="card-emoji">🥩</span>
+      <div class="card-category">Main</div>
+      <div class="card-name">Chettinad Lamb Rack</div>
+      <div class="card-desc">Heritage Chettinad spice crust, truffle jus, fondant potato, and glazed root vegetables.</div>
+      <div class="card-footer">
+        <span class="card-price">₹3,200</span>
+        <button class="add-btn" onclick="addToCart('Chettinad Lamb Rack',3200)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="mains">
+      <span class="card-emoji">🐟</span>
+      <div class="card-category">Main</div>
+      <div class="card-name">Sea Bass Moilee</div>
+      <div class="card-desc">Wild-caught sea bass in coconut moilee curry, lemon rice, and crispy plantain chips.</div>
+      <div class="card-footer">
+        <span class="card-price">₹2,600</span>
+        <button class="add-btn" onclick="addToCart('Sea Bass Moilee',2600)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="mains">
+      <span class="badge badge-new">New</span>
+      <span class="card-emoji">🍄</span>
+      <div class="card-category">Main · Vegetarian</div>
+      <div class="card-name">Wild Mushroom Risotto</div>
+      <div class="card-desc">Porcini, shiitake, and truffle risotto with aged Parmesan and herb oil — a vegetarian luxury.</div>
+      <div class="card-footer">
+        <span class="card-price">₹1,800</span>
+        <button class="add-btn" onclick="addToCart('Wild Mushroom Risotto',1800)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="desserts">
+      <span class="badge badge-chef">Chef's Pick</span>
+      <span class="card-emoji">🍮</span>
+      <div class="card-category">Dessert</div>
+      <div class="card-name">Cardamom Crème Brûlée</div>
+      <div class="card-desc">Classic crème brûlée elevated with green cardamom, rose water, and a gold caramel crust.</div>
+      <div class="card-footer">
+        <span class="card-price">₹750</span>
+        <button class="add-btn" onclick="addToCart('Cardamom Crème Brûlée',750)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="desserts">
+      <span class="card-emoji">🍫</span>
+      <div class="card-category">Dessert</div>
+      <div class="card-name">Dark Chocolate Sphere</div>
+      <div class="card-desc">70% Valrhona sphere melted tableside with warm caramel, passion fruit coulis, and cocoa nibs.</div>
+      <div class="card-footer">
+        <span class="card-price">₹900</span>
+        <button class="add-btn" onclick="addToCart('Dark Chocolate Sphere',900)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <span class="badge badge-pop">Popular</span>
+      <span class="card-emoji">🍹</span>
+      <div class="card-category">Drinks · Signature</div>
+      <div class="card-name">Dev's Elixir</div>
+      <div class="card-desc">House mojito with muddled tulsi, raw mango shrub, Perrier, and a cardamom rim.</div>
+      <div class="card-footer">
+        <span class="card-price">₹650</span>
+        <button class="add-btn" onclick="addToCart('Dev\'s Elixir',650)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <span class="card-emoji">🍷</span>
+      <div class="card-category">Drinks · Wine</div>
+      <div class="card-name">Château Sula Reserve</div>
+      <div class="card-desc">Full-bodied Cabernet Sauvignon from Nashik valley — bold tannins with notes of dark cherry and oak.</div>
+      <div class="card-footer">
+        <span class="card-price">₹1,200</span>
+        <button class="add-btn" onclick="addToCart('Château Sula Reserve',1200)">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED -->
+<div class="featured-banner">
+  <div class="featured-text">
+    <div class="featured-tag">Tonight's Special</div>
+    <h3 class="featured-title" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:1rem;color:var(--cream)">The Divine Tasting Menu</h3>
+    <p class="featured-desc">Seven courses. One unforgettable evening. Our chef's personal curation of the season's finest — paired with hand-selected wines from our cellar.</p>
+    <button class="btn-primary" style="margin-top:1.5rem" onclick="addToCart('Divine Tasting Menu',8500)">Reserve This Experience</button>
+  </div>
+  <div class="featured-price-box">
+    <div class="featured-price-label">per person</div>
+    <div class="featured-price">₹8,500</div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem">Includes wine pairing</div>
+  </div>
+</div>
+
+<!-- CHEF -->
+<section class="chef-section" id="chef">
+  <div class="chef-portrait">👨‍🍳</div>
+  <div>
+    <p class="section-eyebrow">The Artisan</p>
+    <h2 class="section-title" style="margin-bottom:2rem">Chef <em>Arjun<br>Krishnamurthy</em></h2>
+    <blockquote class="chef-quote">"Every plate is a conversation between tradition and audacity. I cook with memory and with fire."</blockquote>
+    <p class="featured-desc" style="margin-bottom:2rem">Trained at Le Cordon Bleu, Paris, and mentored by three Michelin-starred chefs across Europe and Japan. Arjun returned to Chennai to reimagine the cuisine he grew up with.</p>
+    <div class="chef-sig">Arjun Krishnamurthy</div>
+    <div class="chef-role">Executive Chef & Co-Founder</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <p class="section-eyebrow">Guest Stories</p>
+    <h2 class="section-title">What our guests <em>say</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The Chettinad Lamb Rack was transcendent. I've dined in Paris and Tokyo — Divine Devs belongs in that conversation."</p>
+      <div class="testi-author">Priya Mehta — Mumbai</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The tasting menu is a love letter to Tamil Nadu, written in the language of fine dining. I cried — genuinely."</p>
+      <div class="testi-author">Siddharth Rao — Bengaluru</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Service is immaculate. The chocolate sphere moment was pure theatre. Will return every time I'm in Chennai."</p>
+      <div class="testi-author">Amelia Watson — London</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reserve">
+  <p class="section-eyebrow">Reserve Your Table</p>
+  <h2 class="section-title">An evening awaits <em>you</em></h2>
+  <p style="color:var(--muted);margin-top:1rem;font-size:0.9rem">We accept reservations up to 30 days in advance. For parties of 8+, please call us directly.</p>
+  <div class="res-form">
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <input type="tel" placeholder="Phone Number">
+    <select><option value="" disabled selected>Number of Guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+    <input type="date" placeholder="Date">
+    <select><option value="" disabled selected>Time</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option></select>
+    <button class="res-submit" onclick="handleReservation()">Confirm Reservation</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Divine Devs</div>
+    <p class="footer-tagline">Where culinary artistry meets the precision of code. A dining experience unlike any other, in the heart of Chennai.</p>
+    <p style="margin-top:1.5rem;font-size:0.78rem;color:var(--muted)">📍 12, Lattice Bridge Road, Adyar, Chennai — 600020</p>
+    <p style="margin-top:0.3rem;font-size:0.78rem;color:var(--muted)">📞 +91 98400 12345</p>
+  </div>
+  <div class="footer-col">
+    <h4>Explore</h4>
+    <ul>
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">Chef's Table</a></li>
+      <li><a href="#">Wine Cellar</a></li>
+      <li><a href="#">Private Dining</a></li>
+      <li><a href="#">Gift Cards</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Visit</h4>
+    <ul>
+      <li><a href="#">Reservations</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Catering</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Press</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Hours</h4>
+    <ul>
+      <li><a href="#" style="pointer-events:none">Mon – Fri</a></li>
+      <li><a href="#" style="pointer-events:none;color:var(--cream)">12pm – 3pm</a></li>
+      <li><a href="#" style="pointer-events:none;color:var(--cream)">7pm – 11pm</a></li>
+      <li><a href="#" style="pointer-events:none;margin-top:0.5rem;display:block">Sat – Sun</a></li>
+      <li><a href="#" style="pointer-events:none;color:var(--cream)">11am – 11pm</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Divine Devs. All rights reserved.</p>
+    <p>Crafted with passion in Chennai, Tamil Nadu</p>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="empty-cart">Your cart is empty.<br>Add something delicious!</div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-price" id="cart-total">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<script>
+let cart = [];
+let cartOpen = false;
+
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  updateCart();
+  showNotif(name + ' added to order');
+  if (!cartOpen) toggleCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  const list = document.getElementById('cart-items-list');
+  const footer = document.getElementById('cart-footer');
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="empty-cart">Your cart is empty.<br>Add something delicious!</div>';
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  list.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${getEmoji(item.name)}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString()}</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+        <span style="font-size:0.85rem;color:var(--cream);min-width:16px;text-align:center">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cart-total').textContent = '₹' + total.toLocaleString();
+}
+
+function getEmoji(name) {
+  const map = {
+    'Lobster Bisque':'🦞','Mango Burrata':'🥗','Chettinad Lamb Rack':'🥩',
+    'Sea Bass Moilee':'🐟','Wild Mushroom Risotto':'🍄','Cardamom Crème Brûlée':'🍮',
+    'Dark Chocolate Sphere':'🍫',"Dev's Elixir":'🍹','Château Sula Reserve':'🍷',
+    'Divine Tasting Menu':'✨'
+  };
+  return map[name] || '🍽️';
+}
+
+function changeQty(i, d) {
+  cart[i].qty += d;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  updateCart();
+}
+
+function toggleCart() {
+  cartOpen = !cartOpen;
+  document.getElementById('cart-overlay').classList.toggle('open', cartOpen);
+  document.getElementById('cart-panel').classList.toggle('open', cartOpen);
+}
+
+function showNotif(msg) {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(c => {
+    if (cat === 'all' || c.dataset.cat === cat) {
+      c.style.display = 'block';
+    } else {
+      c.style.display = 'none';
+    }
+  });
+}
+
+function handleReservation() {
+  showNotif('Table reserved! Confirmation sent to your email.');
+}
+
+function checkout() {
+  showNotif('Redirecting to secure checkout...');
+  setTimeout(() => {
+    cart = [];
+    updateCart();
+    toggleCart();
+  }, 1500);
+}
+</script>
+</body>
+</html>

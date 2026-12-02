@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUMIÈRE Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--green:#2d6a4f;--green2:#40916c;--orange:#f4845f;--light:#f0faf4;--white:#ffffff;--gray:#6b7280;--dark:#1a1a2e;--border:#d1fae5;--bg:#f8f9fa;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--dark);}
+  a{text-decoration:none;color:inherit;}
+  button{cursor:pointer;font-family:inherit;border:none;}
+  ul{list-style:none;}
+  .hidden{display:none!important;}
+
+  /* NAV */
+  nav{background:var(--white);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:999;}
+  .nw{max-width:1200px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{font-size:1.4rem;font-weight:700;color:var(--green);cursor:pointer;letter-spacing:1px;}
+  .logo span{color:var(--orange);}
+  .nl{display:flex;gap:28px;}
+  .nl a{font-size:0.88rem;font-weight:500;color:var(--gray);transition:color .2s;}
+  .nl a:hover,.nl a.act{color:var(--green);}
+  .nr{display:flex;align-items:center;gap:12px;}
+  .ib{background:none;border:none;position:relative;font-size:1.05rem;color:var(--gray);cursor:pointer;padding:6px;transition:color .2s;display:flex;align-items:center;gap:5px;}
+  .ib:hover{color:var(--green);}
+  .bdg{position:absolute;top:-4px;right:-4px;background:var(--orange);color:#fff;font-size:0.6rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .btn-ln{background:var(--green);color:#fff;padding:8px 20px;border-radius:8px;font-size:0.83rem;font-weight:500;transition:background .2s;}
+  .btn-ln:hover{background:var(--green2);}
+  .ham{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;}
+  .ham span{width:22px;height:2px;background:var(--dark);display:block;}
+  .mm{display:none;background:var(--white);border-top:1px solid var(--border);padding:12px 20px 20px;}
+  .mm.open{display:block;}
+  .mm a,.mm button{display:block;padding:11px 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--gray);font-weight:500;background:none;width:100%;text-align:left;}
+
+  /* PAGES */
+  .page{display:none;min-height:80vh;}
+  .page.active{display:block;}
+
+  /* HERO */
+  .hero{background:linear-gradient(120deg,var(--green) 0%,var(--green2) 100%);color:#fff;padding:70px 20px;}
+  .hi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.25;margin-bottom:14px;}
+  .hero h1 span{color:#b7e4c7;}
+  .hero p{font-size:0.95rem;opacity:.85;line-height:1.8;margin-bottom:28px;}
+  .hbtns{display:flex;gap:12px;flex-wrap:wrap;}
+  .bw{background:#fff;color:var(--green);padding:11px 28px;border-radius:8px;font-size:0.88rem;font-weight:600;transition:.2s;}
+  .bw:hover{background:var(--light);}
+  .bow{background:transparent;color:#fff;padding:11px 28px;border-radius:8px;border:2px solid rgba(255,255,255,.5);font-size:0.88rem;font-weight:500;transition:.2s;}
+  .bow:hover{background:rgba(255,255,255,.1);}
+  .hcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .hc{background:rgba(255,255,255,.12);border-radius:10px;padding:20px;border:1px solid rgba(255,255,255,.2);}
+  .hc i{font-size:1.4rem;margin-bottom:8px;color:#b7e4c7;}
+  .hc h4{font-size:0.88rem;font-weight:600;margin-bottom:4px;}
+  .hc p{font-size:0.75rem;opacity:.7;line-height:1.5;}
+
+  /* SECTION */
+  .sec{padding:60px 20px;}
+  .si{max-width:1200px;margin:0 auto;}
+  .sh{text-align:center;margin-bottom:40px;}
+  .stag{font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;}
+  .stitle{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--dark);margin-bottom:10px;}
+  .ssub{font-size:0.9rem;color:var(--gray);max-width:500px;margin:0 auto;line-height:1.7;}
+
+  /* CARDS */
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .pc{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:box-shadow .25s,transform .25s;}
+  .pc:hover{box-shadow:0 8px 28px rgba(45,106,79,.12);transform:translateY(-4px);}
+  .pimg{background:var(--light);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+  .pbdg{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:0.65rem;font-weight:700;padding:3px 9px;border-radius:20px;}
+  .pb{padding:16px;}
+  .pct{font-size:0.7rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+  .pn{font-size:0.95rem;font-weight:600;color:var(--dark);margin-bottom:4px;line-height:1.3;}
+  .pd{font-size:0.78rem;color:var(--gray);line-height:1.6;margin-bottom:10px;}
+  .ppr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .pp{font-size:1rem;font-weight:700;color:var(--green);}
+  .po{font-size:0.8rem;color:var(--gray);text-decoration:line-through;margin-left:6px;font-weight:400;}
+  .pst{color:#f59e0b;font-size:0.75rem;}
+  .pf{display:flex;gap:7px;}
+  .bd{flex:1;padding:9px;border-radius:7px;font-size:0.78rem;font-weight:500;border:1.5px solid var(--green);color:var(--green);background:transparent;transition:.2s;}
+  .bd:hover{background:var(--green);color:#fff;}
+  .bc{flex:1;padding:9px;border-radius:7px;font-size:0.78rem;font-weight:500;background:var(--green);color:#fff;transition:.2s;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .bc:hover{background:var(--orange);}
+  .bw2{width:36px;padding:9px;border-radius:7px;font-size:0.85rem;border:1.5px solid var(--border);color:var(--gray);background:transparent;transition:.2s;}
+  .bw2:hover,.bw2.on{color:#ef4444;border-color:#ef4444;}
+
+  /* ABOUT BAND */
+  .ab{background:var(--green);color:#fff;padding:60px 20px;}
+  .abi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .abt h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:14px;}
+  .abt h2 span{color:#b7e4c7;}
+  .abt p{font-size:0.9rem;opacity:.85;line-height:1.8;margin-bottom:20px;}
+  .abf{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .abfi{background:rgba(255,255,255,.1);border-radius:10px;padding:18px;border:1px solid rgba(255,255,255,.15);}
+  .abfi i{color:#b7e4c7;margin-bottom:8px;font-size:1.1rem;}
+  .abfi h5{font-size:0.83rem;font-weight:600;margin-bottom:4px;}
+  .abfi p{font-size:0.75rem;opacity:.7;line-height:1.5;}
+
+  /* FOOTER */
+  footer{background:var(--dark);color:#fff;padding:48px 20px 0;}
+  .fg{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .flo{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:1px;}
+  .flo span{color:var(--orange);}
+  .fg p,.fg li a,.fci span{font-size:0.82rem;color:rgba(255,255,255,.55);line-height:1.8;}
+  .fg li{margin-bottom:8px;}
+  .fg li a:hover{color:var(--orange);}
+  .fg h4{font-size:0.88rem;font-weight:600;color:var(--orange);margin-bottom:16px;}
+  .fsoc{display:flex;gap:10px;margin-top:16px;}
+  .fs{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:rgba(255,255,255,.6);transition:.2s;cursor:pointer;}
+  .fs:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .fci{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;}
+  .fci i{color:var(--orange);margin-top:3px;font-size:0.8rem;min-width:14px;}
+  .fmap{margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.1);cursor:pointer;}
+  .fmb{background:rgba(255,255,255,.06);height:100px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:0.78rem;color:rgba(255,255,255,.5);transition:.2s;}
+  .fmb:hover{background:rgba(244,132,95,.15);}
+  .fmb i{font-size:1.5rem;color:var(--orange);}
+  .fbot{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:18px;font-size:0.75rem;color:rgba(255,255,255,.3);margin-top:40px;}
+
+  /* PAGE BANNER */
+  .pb2{background:linear-gradient(120deg,var(--green),var(--green2));color:#fff;padding:60px 20px;text-align:center;}
+  .pb2 h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin-bottom:10px;}
+  .pb2 p{font-size:0.9rem;opacity:.8;max-width:520px;margin:0 auto;}
+
+  /* ABOUT */
+  .str{padding:60px 20px;}
+  .stri{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .strb{background:var(--light);border-radius:16px;height:360px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;border:1px solid var(--border);}
+  .stracc{position:absolute;bottom:-16px;right:-16px;background:var(--green);color:#fff;border-radius:12px;padding:16px 22px;text-align:center;}
+  .stracc .n{font-size:1.8rem;font-weight:700;color:#b7e4c7;}
+  .stracc .t{font-size:0.7rem;opacity:.8;letter-spacing:1px;}
+  .strt h2{font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:14px;}
+  .strt p{font-size:0.88rem;color:var(--gray);line-height:1.9;margin-bottom:12px;}
+  .vls{background:var(--light);padding:60px 20px;}
+  .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;}
+  .vc{background:var(--white);border-radius:14px;padding:32px 24px;text-align:center;border:1px solid var(--border);}
+  .vc:hover{border-color:var(--green2);box-shadow:0 4px 20px rgba(45,106,79,.1);}
+  .vi{width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin:0 auto 14px;}
+  .vc h3{font-size:0.95rem;font-weight:600;color:var(--dark);margin-bottom:8px;}
+  .vc p{font-size:0.82rem;color:var(--gray);line-height:1.7;}
+  .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto;}
+  .tc{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);text-align:center;}
+  .tc:hover{box-shadow:0 4px 16px rgba(45,106,79,.1);}
+  .tav{height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+  .tc:nth-child(1) .tav{background:#d8f3dc;}
+  .tc:nth-child(2) .tav{background:#dbeafe;}
+  .tc:nth-child(3) .tav{background:#fde68a;}
+  .tc:nth-child(4) .tav{background:#fce7f3;}
+  .tinf{padding:16px;}
+  .tinf h4{font-size:0.9rem;font-weight:600;color:var(--dark);margin-bottom:3px;}
+  .tinf p{font-size:0.75rem;color:var(--orange);}
+
+  /* SHOP */
+  .sbar{background:var(--white);padding:18px 20px;border-bottom:1px solid var(--border);}
+  .sbi{max-width:1200px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;}
+  .fils{display:flex;gap:8px;flex-wrap:wrap;}
+  .fb{padding:7px 16px;border-radius:20px;font-size:0.78rem;font-weight:500;border:1.5px solid var(--border);color:var(--gray);background:#fff;cursor:pointer;transition:.2s;}
+  .fb.act,.fb:hover{border-color:var(--green);color:var(--green);background:var(--light);}
+  .ssrt select{padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.82rem;color:var(--gray);outline:none;cursor:pointer;}
+  .scnt{max-width:1200px;margin:0 auto;padding:30px 20px 60px;}
+
+  /* CONTACT */
+  .cw{max-width:1100px;margin:0 auto;padding:50px 20px 70px;}
+  .cgrd{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:40px;}
+  .cin2{background:var(--green);color:#fff;border-radius:14px;padding:36px 30px;}
+  .cin2 h3{font-size:1.1rem;font-weight:600;margin-bottom:24px;}
+  .ci{display:flex;gap:14px;margin-bottom:20px;}
+  .cii{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#b7e4c7;font-size:0.9rem;flex-shrink:0;}
+  .cit{font-size:0.82rem;color:rgba(255,255,255,.7);line-height:1.8;}
+  .cit strong{color:#fff;display:block;margin-bottom:2px;font-size:0.85rem;}
+  .csoc{display:flex;gap:10px;margin-top:20px;}
+  .cs{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:rgba(255,255,255,.7);transition:.2s;cursor:pointer;}
+  .cs:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .cfw{background:var(--white);border-radius:14px;padding:36px 30px;border:1px solid var(--border);}
+  .cfw h3{font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:22px;}
+  .fgg{margin-bottom:14px;}
+  .fgg label{font-size:0.78rem;font-weight:500;color:var(--dark);display:block;margin-bottom:5px;}
+  .fgg input,.fgg textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.85rem;color:var(--dark);outline:none;transition:border-color .2s;background:var(--bg);}
+  .fgg input:focus,.fgg textarea:focus{border-color:var(--green);}
+  .fgg textarea{min-height:110px;resize:vertical;}
+  .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .cmap2{margin-top:36px;border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+  .cmh{background:var(--green);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;font-size:0.88rem;font-weight:500;}
+  .cmb{background:linear-gradient(135deg,#dbeafe,#bfdbfe);height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:pointer;transition:.2s;}
+  .cmb:hover{opacity:.85;}
+  .cmb i{font-size:3rem;color:#3b82f6;}
+  .cmb p{font-size:0.9rem;color:#1d4ed8;font-weight:500;}
+  .cmb small{font-size:0.75rem;color:#6b7280;}
+
+  /* WISHLIST */
+  .wp{max-width:1200px;margin:0 auto;padding:40px 20px 70px;}
+  .wh{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+  .wh h2{font-size:1.4rem;font-weight:700;color:var(--dark);}
+  .wts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;align-items:center;}
+  .wt{padding:7px 18px;border-radius:20px;font-size:0.8rem;font-weight:500;border:1.5px solid var(--border);color:var(--gray);background:#fff;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;}
+  .wt.act,.wt:hover{border-color:var(--green);color:var(--green);background:var(--light);}
+  .wt .tc2{background:var(--orange);color:#fff;font-size:0.65rem;padding:1px 6px;border-radius:8px;}
+  .acat{padding:7px 16px;border-radius:20px;font-size:0.78rem;font-weight:500;border:1.5px dashed var(--gray);color:var(--gray);background:transparent;cursor:pointer;transition:.2s;}
+  .acat:hover{border-color:var(--orange);color:var(--orange);}
+  .wem{text-align:center;padding:60px 20px;color:var(--gray);grid-column:1/-1;}
+  .wem i{font-size:3rem;color:var(--border);margin-bottom:14px;}
+  .wem h3{font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:6px;}
+  .wem p{font-size:0.85rem;margin-bottom:20px;}
+  .wcw{position:relative;}
+  .wr{position:absolute;top:8px;right:44px;z-index:2;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#ef4444;cursor:pointer;transition:.2s;}
+  .wr:hover{background:#ef4444;color:#fff;}
+
+  /* CART */
+  .crp{max-width:1200px;margin:0 auto;padding:40px 20px 70px;}
+  .crp h2{font-size:1.4rem;font-weight:700;color:var(--dark);margin-bottom:30px;}
+  .crl{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;}
+  .cit2{background:var(--white);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;border:1px solid var(--border);margin-bottom:12px;transition:.2s;}
+  .cit2:hover{border-color:var(--green2);}
+  .cii2{width:80px;height:80px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;}
+  .cio{flex:1;min-width:0;}
+  .cin3{font-size:0.9rem;font-weight:600;color:var(--dark);margin-bottom:3px;}
+  .cica{font-size:0.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .cip{font-size:0.88rem;font-weight:600;color:var(--green);}
+  .qc{display:flex;align-items:center;gap:10px;}
+  .qb{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:#fff;font-size:0.9rem;color:var(--dark);cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;font-weight:600;}
+  .qb:hover{background:var(--green);color:#fff;border-color:var(--green);}
+  .qn{font-size:0.9rem;font-weight:600;min-width:20px;text-align:center;}
+  .cto{font-size:0.95rem;font-weight:700;color:var(--orange);min-width:70px;text-align:right;}
+  .crem{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--gray);cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+  .crem:hover{background:#fee2e2;border-color:#ef4444;color:#ef4444;}
+  .csm{background:var(--white);border-radius:12px;padding:24px;border:1px solid var(--border);position:sticky;top:80px;}
+  .csm h3{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:20px;}
+  .sr{display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.85rem;}
+  .sr span{color:var(--gray);}
+  .sr strong{color:var(--dark);}
+  .sdv{border:none;border-top:1px solid var(--border);margin:16px 0;}
+  .stl{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+  .stl span{font-size:0.95rem;font-weight:600;color:var(--dark);}
+  .stl strong{font-size:1.2rem;font-weight:700;color:var(--orange);}
+  .pro{display:flex;gap:8px;margin-bottom:18px;}
+  .pro input{flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.82rem;outline:none;}
+  .pro input:focus{border-color:var(--green);}
+  .pro button{padding:9px 14px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:0.8rem;cursor:pointer;transition:.2s;}
+  .pro button:hover{background:var(--green2);}
+  .chkb{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:0.92rem;font-weight:600;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .chkb:hover{background:var(--orange);}
+  .sn{font-size:0.72rem;color:var(--gray);text-align:center;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .ps{background:var(--white);border-radius:12px;padding:24px;border:1px solid var(--border);margin-top:16px;}
+  .ps h3{font-size:0.95rem;font-weight:600;color:var(--dark);margin-bottom:16px;}
+  .po2{display:flex;flex-direction:column;gap:10px;}
+  .pm{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;transition:.2s;font-size:0.83rem;font-weight:500;color:var(--dark);}
+  .pm.sel,.pm:hover{border-color:var(--green);background:var(--light);}
+  .pm input{accent-color:var(--green);}
+  .pm i{color:var(--green);font-size:1rem;}
+  .pbd{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+  .pbd span{padding:4px 10px;border:1px solid var(--border);border-radius:5px;font-size:0.7rem;font-weight:600;color:var(--gray);}
+  .cem{text-align:center;padding:60px 20px;color:var(--gray);grid-column:1/-1;}
+  .cem i{font-size:3.5rem;color:var(--border);margin-bottom:14px;}
+  .cem h3{font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:6px;}
+
+  /* MODAL */
+  .ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .25s;}
+  @keyframes fi{from{opacity:0}to{opacity:1}}
+  .mb{background:#fff;border-radius:16px;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:su .3s;}
+  @keyframes su{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .mcl{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:none;cursor:pointer;font-size:0.9rem;color:var(--gray);display:flex;align-items:center;justify-content:center;transition:.2s;}
+  .mcl:hover{background:var(--dark);color:#fff;}
+  .mct{display:grid;grid-template-columns:1fr 1fr;}
+  .mim{background:var(--light);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:5.5rem;border-radius:16px 0 0 16px;}
+  .min2{padding:30px 26px;}
+  .mca{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:6px;}
+  .mna{font-size:1.3rem;font-weight:700;color:var(--dark);margin-bottom:10px;}
+  .mpr{font-size:1.1rem;font-weight:700;color:var(--green);margin-bottom:16px;}
+  .mpr s{font-size:0.85rem;font-weight:400;color:var(--gray);margin-left:8px;}
+  .mde{font-size:0.85rem;color:var(--gray);line-height:1.8;margin-bottom:18px;}
+  .mme{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;}
+  .mmr{display:flex;gap:8px;font-size:0.8rem;align-items:flex-start;}
+  .mmr i{color:var(--green);margin-top:2px;}
+  .mmr span{color:var(--gray);}
+  .mac{display:flex;gap:10px;}
+  .bpr{background:var(--green);color:#fff;padding:11px 22px;border-radius:8px;font-size:0.85rem;font-weight:500;transition:.2s;display:flex;align-items:center;gap:6px;border:none;cursor:pointer;}
+  .bpr:hover{background:var(--orange);}
+
+  /* LOGIN MODAL */
+  .lb{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:38px 32px;position:relative;animation:su .3s;}
+  .lts{display:flex;border-bottom:2px solid var(--border);margin-bottom:22px;}
+  .lt{flex:1;padding:9px;text-align:center;font-size:0.85rem;font-weight:500;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;}
+  .lt.act{color:var(--green);border-bottom-color:var(--green);}
+  .lsb{text-align:center;font-size:0.82rem;color:var(--gray);margin-bottom:22px;}
+  .la{text-align:center;font-size:0.78rem;color:var(--gray);margin-top:14px;}
+  .la a{color:var(--green);cursor:pointer;font-weight:500;}
+  .fgi{margin-bottom:14px;}
+  .fgi label{font-size:0.78rem;font-weight:500;color:var(--dark);display:block;margin-bottom:5px;}
+  .fgi input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.85rem;color:var(--dark);outline:none;transition:border-color .2s;background:var(--bg);}
+  .fgi input:focus{border-color:var(--green);}
+  .fsb{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:0.9rem;font-weight:500;cursor:pointer;transition:.2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .fsb:hover{background:var(--orange);}
+
+  /* CAT MODAL */
+  .catb{background:#fff;border-radius:14px;max-width:360px;width:100%;padding:32px 28px;position:relative;animation:su .3s;}
+  .catb h3{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:18px;}
+
+  /* TOAST */
+  #tc{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+  .tst{background:var(--dark);color:#fff;padding:12px 18px;border-radius:8px;font-size:0.83rem;font-weight:500;border-left:4px solid var(--orange);animation:ti .3s,to .3s 2.7s forwards;min-width:240px;}
+  @keyframes ti{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes to{to{opacity:0;transform:translateX(50px)}}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .g3,.vg{grid-template-columns:repeat(2,1fr);}
+    .fg{grid-template-columns:1fr 1fr;}
+    .hi,.abi,.stri,.cgrd{grid-template-columns:1fr;}
+    .hcards{display:none;}
+    .tg{grid-template-columns:repeat(2,1fr);}
+    .crl{grid-template-columns:1fr;}
+    .csm{position:static;}
+    .mct{grid-template-columns:1fr;}
+    .mim{border-radius:16px 16px 0 0;}
+  }
+  @media(max-width:768px){
+    .nl,.nr{display:none;}
+    .ham{display:flex;}
+    .g3{grid-template-columns:1fr 1fr;}
+    .vg{grid-template-columns:1fr;}
+    .fg{grid-template-columns:1fr;gap:24px;}
+    .abf{grid-template-columns:1fr;}
+    .r2{grid-template-columns:1fr;}
+  }
+  @media(max-width:500px){
+    .g3{grid-template-columns:1fr;}
+    .tg{grid-template-columns:1fr 1fr;}
+    .lb{padding:28px 20px;}
+    .cit2{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+
+<div id="tc"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nw">
+    <div class="logo" onclick="go('home')">LUMI<span>È</span>RE</div>
+    <div class="nl">
+      <a href="#" id="nl-home" class="act" onclick="go('home');return false">Home</a>
+      <a href="#" id="nl-about" onclick="go('about');return false">About</a>
+      <a href="#" id="nl-shop" onclick="go('shop');return false">Shop</a>
+      <a href="#" id="nl-contact" onclick="go('contact');return false">Contact</a>
+    </div>
+    <div class="nr">
+      <button class="ib" onclick="go('wishlist')" title="Wishlist">
+        <i class="fa-regular fa-heart"></i>
+        <span id="wb" class="bdg hidden"></span>
+      </button>
+      <button class="ib" onclick="go('cart')" title="Cart">
+        <i class="fa-solid fa-cart-shopping"></i><span>Cart</span>
+        <span id="cb" class="bdg hidden"></span>
+      </button>
+      <div id="ud" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--green);font-weight:500;">
+        <i class="fa-regular fa-circle-user"></i>
+        <span id="uname"></span>
+        <button onclick="logout()" style="font-size:0.72rem;color:var(--gray);background:none;border:none;cursor:pointer;">Logout</button>
+      </div>
+      <button class="btn-ln" id="lbtn" onclick="openLogin()">Login</button>
+    </div>
+    <button class="ham" onclick="document.getElementById('mm').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mm" id="mm">
+    <a href="#" onclick="go('home');closeMob()">🏠 Home</a>
+    <a href="#" onclick="go('about');closeMob()">ℹ️ About</a>
+    <a href="#" onclick="go('shop');closeMob()">🛍️ Shop</a>
+    <a href="#" onclick="go('contact');closeMob()">✉️ Contact</a>
+    <a href="#" onclick="go('wishlist');closeMob()">❤️ Wishlist</a>
+    <a href="#" onclick="go('cart');closeMob()">🛒 Cart</a>
+    <button onclick="openLogin();closeMob()" id="mlb">🔑 Login / Register</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hi">
+      <div>
+        <p style="font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:12px;">Premium Lifestyle Store</p>
+        <h1>Elevate Every <span>Moment</span> In Your Space</h1>
+        <p>LUMIÈRE brings you handcrafted luxury home décor and lifestyle essentials — designed for those who believe every corner tells a story.</p>
+        <div class="hbtns">
+          <button class="bw" onclick="go('shop')"><i class="fa-solid fa-store"></i> Shop Now</button>
+          <button class="bow" onclick="go('about')">Our Story</button>
+        </div>
+      </div>
+      <div class="hcards">
+        <div class="hc"><i class="fa-solid fa-award"></i><h4>Award Winning</h4><p>Recognized globally for outstanding craftsmanship.</p></div>
+        <div class="hc"><i class="fa-solid fa-leaf"></i><h4>Eco-Conscious</h4><p>Sustainably sourced, planet-first approach.</p></div>
+        <div class="hc"><i class="fa-solid fa-truck-fast"></i><h4>Fast Shipping</h4><p>Express delivery in 2–4 days.</p></div>
+        <div class="hc"><i class="fa-solid fa-headset"></i><h4>24/7 Support</h4><p>Dedicated support at your service.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec" style="background:var(--white);">
+    <div class="si">
+      <div class="sh">
+        <div class="stag">Curated For You</div>
+        <h2 class="stitle">Featured Products</h2>
+        <p class="ssub">Handpicked luxury pieces designed to elevate your everyday living.</p>
+      </div>
+      <div class="g3" id="hg"></div>
+      <div style="text-align:center;margin-top:36px;">
+        <button class="bpr" onclick="go('shop')">View All 20 Products <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="ab">
+    <div class="abi">
+      <div class="abt">
+        <div class="stag" style="color:#b7e4c7;">Who We Are</div>
+        <h2>Crafting Luxury <span>Since 2008</span></h2>
+        <p>LUMIÈRE was born from a simple belief — your home should reflect your finest self. We source the most exquisite materials from artisans across the globe, trusted by 12,000+ customers.</p>
+        <button class="bw" onclick="go('about')" style="margin-top:4px;"><i class="fa-solid fa-book-open"></i> Our Story</button>
+      </div>
+      <div class="abf">
+        <div class="abfi"><i class="fa-solid fa-gem"></i><h5>Premium Quality</h5><p>12 quality checks before reaching you.</p></div>
+        <div class="abfi"><i class="fa-solid fa-handshake"></i><h5>Artisan Made</h5><p>80+ studios across 20 countries.</p></div>
+        <div class="abfi"><i class="fa-solid fa-recycle"></i><h5>Sustainable</h5><p>Carbon-neutral, eco-friendly packaging.</p></div>
+        <div class="abfi"><i class="fa-solid fa-rotate-left"></i><h5>Easy Returns</h5><p>30-day hassle-free returns.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="pb2">
+    <div class="stag" style="color:#b7e4c7;text-align:center;">Our Story</div>
+    <h1>Where Luxury Meets Purposeful Design</h1>
+    <p>We don't just sell products — we craft experiences that transform spaces.</p>
+  </div>
+  <div class="str">
+    <div class="stri">
+      <div class="strb">🏛️<div class="stracc"><div class="n">15+</div><div class="t">YEARS EXCELLENCE</div></div></div>
+      <div class="strt">
+        <div class="stag">The Beginning</div>
+        <h2>A Vision Born from Passion</h2>
+        <p>Founded in 2008 by Ariana Laurent in Chennai, LUMIÈRE started as a boutique with one big dream — to bring world-class luxury to discerning customers who appreciate the finer things.</p>
+        <p>From handcrafted lamps, we've grown into a full lifestyle brand trusted by 12,000+ customers. Our journey is guided by quality, aesthetics, and genuine customer relationships.</p>
+        <p>Today, LUMIÈRE collaborates with 80+ artisan studios across 20 countries — each piece telling its own beautiful story.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+          <button class="bpr" onclick="go('shop')"><i class="fa-solid fa-store"></i> Shop Now</button>
+          <button style="padding:11px 22px;border-radius:8px;border:1.5px solid var(--green);color:var(--green);background:transparent;font-size:0.85rem;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;" onclick="go('contact')"><i class="fa-solid fa-envelope"></i> Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vls">
+    <div class="sh"><div class="stag">What We Stand For</div><h2 class="stitle">Our Core Values</h2></div>
+    <div class="vg">
+      <div class="vc"><div class="vi"><i class="fa-solid fa-gem"></i></div><h3>Uncompromising Quality</h3><p>Every product passes a 12-step quality assessment. We only deliver what we'd proudly keep in our own homes.</p></div>
+      <div class="vc"><div class="vi"><i class="fa-solid fa-leaf"></i></div><h3>Sustainability First</h3><p>From responsibly sourced materials to biodegradable packaging — our planet's wellbeing is central to everything we create.</p></div>
+      <div class="vc"><div class="vi"><i class="fa-solid fa-users"></i></div><h3>Artisan Partnership</h3><p>We directly partner with skilled artisans, ensuring fair compensation and preserving traditional craftsmanship.</p></div>
+    </div>
+  </div>
+  <div class="sec" style="background:var(--white);">
+    <div class="si">
+      <div class="sh"><div class="stag">The People Behind LUMIÈRE</div><h2 class="stitle">Meet Our Team</h2></div>
+      <div class="tg">
+        <div class="tc"><div class="tav">👩‍💼</div><div class="tinf"><h4>Ariana Laurent</h4><p>Founder & CEO</p></div></div>
+        <div class="tc"><div class="tav">👨‍🎨</div><div class="tinf"><h4>Marcus Chen</h4><p>Creative Director</p></div></div>
+        <div class="tc"><div class="tav">👩‍💻</div><div class="tinf"><h4>Priya Nair</h4><p>Head of Operations</p></div></div>
+        <div class="tc"><div class="tav">👨‍🔬</div><div class="tinf"><h4>David Osei</h4><p>Quality Director</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div class="pb2">
+    <div class="stag" style="color:#b7e4c7;text-align:center;">Discover & Shop</div>
+    <h1>Our Collection</h1>
+    <p>20 curated products — crafted with care and designed to delight.</p>
+  </div>
+  <div class="sbar">
+    <div class="sbi">
+      <div class="fils">
+        <button class="fb act" onclick="filt('all',this)">All</button>
+        <button class="fb" onclick="filt('Decor',this)">Décor</button>
+        <button class="fb" onclick="filt('Lighting',this)">Lighting</button>
+        <button class="fb" onclick="filt('Textiles',this)">Textiles</button>
+        <button class="fb" onclick="filt('Fragrance',this)">Fragrance</button>
+        <button class="fb" onclick="filt('Serveware',this)">Serveware</button>
+      </div>
+      <div class="ssrt">
+        <select onchange="srt(this.value)">
+          <option value="">Sort by</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="scnt">
+    <p style="font-size:0.82rem;color:var(--gray);margin-bottom:20px;">Showing <strong id="sc">20</strong> products</p>
+    <div class="g3" id="sg"></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="pb2">
+    <div class="stag" style="color:#b7e4c7;text-align:center;">Get In Touch</div>
+    <h1>We'd Love to Hear from You</h1>
+    <p>Reach out for queries, collaborations, or just to say hello.</p>
+  </div>
+  <div class="cw">
+    <div class="cgrd">
+      <div class="cin2">
+        <h3>Contact Information</h3>
+        <div class="ci"><div class="cii"><i class="fa-solid fa-location-dot"></i></div><div class="cit"><strong>Address</strong>24, Anna Salai, Nungambakkam,<br>Chennai – 600 006, Tamil Nadu</div></div>
+        <div class="ci"><div class="cii"><i class="fa-solid fa-phone"></i></div><div class="cit"><strong>Phone</strong>+91 44 2345 6789<br>+91 98765 43210</div></div>
+        <div class="ci"><div class="cii"><i class="fa-solid fa-envelope"></i></div><div class="cit"><strong>Email</strong>hello@lumiere.in<br>support@lumiere.in</div></div>
+        <div class="ci"><div class="cii"><i class="fa-solid fa-clock"></i></div><div class="cit"><strong>Hours</strong>Mon–Sat: 9AM – 8PM<br>Sunday: 10AM – 6PM</div></div>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:16px 0;"/>
+        <p style="font-size:0.8rem;opacity:.7;margin-bottom:10px;">Follow Us</p>
+        <div class="csoc">
+          <a href="https://instagram.com" target="_blank" class="cs"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" class="cs"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank" class="cs"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://pinterest.com" target="_blank" class="cs"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="https://youtube.com" target="_blank" class="cs"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="cfw">
+        <h3>Send Us a Message</h3>
+        <div class="r2">
+          <div class="fgg"><label>First Name</label><input type="text" placeholder="Ariana"/></div>
+          <div class="fgg"><label>Last Name</label><input type="text" placeholder="Laurent"/></div>
+        </div>
+        <div class="fgg"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
+        <div class="fgg"><label>Phone</label><input type="tel" placeholder="+91 00000 00000"/></div>
+        <div class="fgg"><label>Subject</label><input type="text" placeholder="How can we help?"/></div>
+        <div class="fgg"><label>Message</label><textarea placeholder="Tell us more…"></textarea></div>
+        <button class="bpr" onclick="toast('✉️ Message sent! We\'ll respond within 24 hours.');return false;" style="width:100%;justify-content:center;padding:12px;">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+    </div>
+    <div class="cmap2">
+      <div class="cmh"><i class="fa-solid fa-map-location-dot"></i><span>Our Location — Chennai, Tamil Nadu</span></div>
+      <div class="cmb" onclick="window.open('https://maps.google.com/?q=24+Anna+Salai+Nungambakkam+Chennai','_blank')">
+        <i class="fa-brands fa-google"></i>
+        <p>View on Google Maps</p>
+        <small>24, Anna Salai, Nungambakkam, Chennai – 600 006</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div class="page" id="page-wishlist">
+  <div class="wp">
+    <div class="wh">
+      <h2><i class="fa-regular fa-heart" style="color:var(--orange);margin-right:8px;"></i>My Wishlist</h2>
+      <button class="bpr" onclick="go('shop')"><i class="fa-solid fa-plus"></i> Browse Products</button>
+    </div>
+    <div class="wts" id="wts"></div>
+    <div class="g3" id="wg"></div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="page" id="page-cart">
+  <div class="crp">
+    <h2><i class="fa-solid fa-cart-shopping" style="color:var(--orange);margin-right:8px;"></i>My Cart</h2>
+    <div id="crc"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="flo">LUMI<span>È</span>RE</div>
+      <p>Elevating everyday living through exceptional design. Your home, beautifully curated.</p>
+      <div class="fsoc">
+        <a href="https://instagram.com" target="_blank" class="fs"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank" class="fs"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank" class="fs"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://pinterest.com" target="_blank" class="fs"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="https://youtube.com" target="_blank" class="fs"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="go('home')">Home</a></li>
+        <li><a href="#" onclick="go('about')">About Us</a></li>
+        <li><a href="#" onclick="go('shop')">Shop</a></li>
+        <li><a href="#" onclick="go('contact')">Contact</a></li>
+        <li><a href="#" onclick="go('wishlist')">Wishlist</a></li>
+        <li><a href="#" onclick="go('cart')">Cart</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact Info</h4>
+      <div class="fci"><i class="fa-solid fa-location-dot"></i><span>24, Anna Salai, Nungambakkam,<br>Chennai – 600 006, India</span></div>
+      <div class="fci"><i class="fa-solid fa-phone"></i><span>+91 44 2345 6789</span></div>
+      <div class="fci"><i class="fa-solid fa-envelope"></i><span>hello@lumiere.in</span></div>
+      <div class="fci"><i class="fa-solid fa-clock"></i><span>Mon–Sat 9AM–8PM</span></div>
+    </div>
+    <div>
+      <h4>Location</h4>
+      <div class="fmap" onclick="window.open('https://maps.google.com/?q=24+Anna+Salai+Nungambakkam+Chennai','_blank')">
+        <div class="fmb"><i class="fa-solid fa-map-location-dot"></i><span>View on Google Maps</span><span style="font-size:0.7rem;">Chennai, Tamil Nadu</span></div>
+      </div>
+      <div class="fci" style="margin-top:14px;"><i class="fa-solid fa-truck-fast"></i><span>Free shipping above ₹2,999</span></div>
+    </div>
+  </div>
+  <div class="fbot">© 2025 LUMIÈRE. All rights reserved. Made with <i class="fa-solid fa-heart" style="color:var(--orange);"></i> in Chennai, India</div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="ov hidden" id="lm" onclick="if(event.target===this)closeLogin()">
+  <div class="lb" onclick="event.stopPropagation()">
+    <button class="mcl" onclick="closeLogin()"><i class="fa-solid fa-xmark"></i></button>
+    <div style="text-align:center;font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:4px;">LUMI<span style="color:var(--orange);">È</span>RE</div>
+    <p class="lsb">Sign in to access wishlist, cart & offers</p>
+    <div class="lts">
+      <div class="lt act" onclick="swL('l',this)">Sign In</div>
+      <div class="lt" onclick="swL('r',this)">Register</div>
+    </div>
+    <div id="lf">
+      <div class="fgi"><label>Email</label><input type="email" id="le" placeholder="you@example.com"/></div>
+      <div class="fgi"><label>Password</label><input type="password" id="lp" placeholder="••••••••"/></div>
+      <button class="fsb" onclick="doLogin()">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="la">No account? <a onclick="swL('r',document.querySelectorAll('.lt')[1])">Register</a></p>
+    </div>
+    <div id="rf" class="hidden">
+      <div class="fgi"><label>Full Name</label><input type="text" id="rn" placeholder="Your name"/></div>
+      <div class="fgi"><label>Email</label><input type="email" id="re" placeholder="you@example.com"/></div>
+      <div class="fgi"><label>Password</label><input type="password" id="rp" placeholder="Min. 6 chars"/></div>
+      <button class="fsb" onclick="doReg()">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="la">Have account? <a onclick="swL('l',document.querySelectorAll('.lt')[0])">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="ov hidden" id="pm" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="mb" onclick="event.stopPropagation()">
+    <button class="mcl" onclick="document.getElementById('pm').classList.add('hidden')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="mct" id="mc"></div>
+  </div>
+</div>
+
+<!-- CAT MODAL -->
+<div class="ov hidden" id="catm" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="catb" onclick="event.stopPropagation()">
+    <button class="mcl" onclick="document.getElementById('catm').classList.add('hidden')"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Create New Wishlist</h3>
+    <div class="fgi"><label>List Name</label><input type="text" id="cin" placeholder="e.g. For Living Room"/></div>
+    <button class="fsb" onclick="addCat()">Create List</button>
+  </div>
+</div>
+
+<script>
+const P=[
+  {id:1,name:'Venetian Glass Vase',cat:'Decor',price:4299,orig:5500,badge:'Sale',e:'🏺',r:4.8,desc:'Hand-blown in Venice with gold leaf details — a stunning centrepiece.',det:'Dimensions: 30cm H × 14cm W. Care: Wipe with damp cloth.'},
+  {id:2,name:'Aromatic Cedar Candle',cat:'Fragrance',price:1799,orig:2200,badge:'Popular',e:'🕯️',r:4.9,desc:'90-hour burn with rich cedar, sandalwood, and vanilla. Hand-poured.',det:'Weight: 400g. Burn: ~90 hrs. Wick: Cotton.'},
+  {id:3,name:'Moroccan Brass Lantern',cat:'Lighting',price:6499,orig:7999,badge:'New',e:'🪔',r:4.7,desc:'Hand-etched brass lantern casting beautiful geometric light patterns.',det:'H: 45cm. Bulb: E27 max 40W. Indoor use.'},
+  {id:4,name:'Linen Throw Cushion',cat:'Textiles',price:999,orig:1400,badge:'',e:'🛋️',r:4.6,desc:'Belgian linen cushion with feather-down insert. Ivory and sage.',det:'50×50cm. 100% Belgian linen. Machine washable.'},
+  {id:5,name:'Marble Tea Coasters (×4)',cat:'Serveware',price:2499,orig:3200,badge:'Sale',e:'🪨',r:4.7,desc:'Carrara marble coasters with gold metal holder stand. Set of 4.',det:'Dia: 10cm each. Cork backing.'},
+  {id:6,name:'Dried Pampas Bouquet',cat:'Decor',price:1599,orig:2000,badge:'',e:'🌾',r:4.5,desc:'Ethically harvested dried pampas — minimal, natural, and elegant.',det:'Height: ~70cm. Long lasting (1+ year).'},
+  {id:7,name:'Rattan Pendant Light',cat:'Lighting',price:8999,orig:11000,badge:'New',e:'💡',r:4.8,desc:'Handwoven rattan pendant casting warm, dappled glow.',det:'Dia: 55cm. Adjustable drop up to 150cm.'},
+  {id:8,name:'Cashmere Throw Blanket',cat:'Textiles',price:12499,orig:15000,badge:'Popular',e:'🧣',r:4.9,desc:'100% Grade-A Mongolian cashmere in herringbone weave. Impossibly soft.',det:'130×180cm. 100% cashmere. Dry clean only.'},
+  {id:9,name:'Ceramic Pour-Over Set',cat:'Serveware',price:3299,orig:4000,badge:'',e:'☕',r:4.7,desc:'Matte stoneware pour-over, carafe, and two espresso cups.',det:'Carafe: 600ml. Cups: 120ml. Hand wash.'},
+  {id:10,name:'Gold Leaf Wall Mirror',cat:'Decor',price:14999,orig:18000,badge:'Sale',e:'🪞',r:4.9,desc:'Arch mirror with hand-applied 24K gold leaf frame. A statement piece.',det:'H: 120cm, W: 60cm. Wall fixings included.'},
+  {id:11,name:'Bergamot Reed Diffuser',cat:'Fragrance',price:2199,orig:2800,badge:'',e:'🌿',r:4.6,desc:'60-day bergamot, white tea, and musk fragrance in amber glass.',det:'200ml. ~60 days. 8 rattan reeds included.'},
+  {id:12,name:'Travertine Bookends',cat:'Decor',price:5499,orig:6800,badge:'New',e:'📚',r:4.5,desc:'Solid travertine bookends with sculptural half-moon silhouettes.',det:'H: 20cm. Weight: 1.1kg per piece.'},
+  {id:13,name:'Velvet Dining Chair',cat:'Textiles',price:18999,orig:22000,badge:'Popular',e:'🪑',r:4.8,desc:'Deep-tufted dusty-rose velvet chair with solid oak tapered legs.',det:'Seat H: 47cm. Total H: 88cm. Max load: 120kg.'},
+  {id:14,name:'Antique Brass Tray Set',cat:'Serveware',price:3799,orig:4500,badge:'',e:'✨',r:4.6,desc:'Nested set of three antiqued-brass trays — perfect for any display.',det:'Sizes: 30cm, 22cm, 15cm.'},
+  {id:15,name:'Japanese Incense Box',cat:'Fragrance',price:1299,orig:1600,badge:'Sale',e:'🎋',r:4.7,desc:'5 premium Japanese incense fragrances with cedar incense holder.',det:'10 sticks × 5 scents. Burn: 25 min/stick.'},
+  {id:16,name:'Wabi-Sabi Table Lamp',cat:'Lighting',price:7299,orig:9000,badge:'New',e:'🔆',r:4.8,desc:'Hand-thrown stoneware base in earth-glaze with natural linen shade.',det:'Base H: 30cm. Shade dia: 25cm. E27 max 60W.'},
+  {id:17,name:'Handwoven Wall Tapestry',cat:'Textiles',price:9499,orig:12000,badge:'Popular',e:'🖼️',r:4.7,desc:'Hand-knotted macramé tapestry by Rajasthan artisans. Earthy tones.',det:'W: 90cm, H: 130cm. Natural cotton.'},
+  {id:18,name:'Obsidian Fruit Bowl',cat:'Serveware',price:6999,orig:8500,badge:'',e:'🍇',r:4.6,desc:'Sculptural matte-black obsidian stone bowl — a dramatic centrepiece.',det:'Dia: 32cm. H: 9cm. Weight: 2.4kg.'},
+  {id:19,name:'Rose Quartz Bookmarks (×3)',cat:'Decor',price:799,orig:1000,badge:'Sale',e:'💎',r:4.4,desc:'Polished rose quartz bookmarks with gold tassel. For book lovers.',det:'L: 15cm each. Velvet pouch included.'},
+  {id:20,name:'Oud Noir Luxury Candle',cat:'Fragrance',price:4599,orig:5800,badge:'New',e:'🖤',r:4.9,desc:'Signature 120-hour candle in reusable black matte vessel. Deep oud, amber, rose.',det:'Weight: 500g. Burn: ~120 hrs. Lead-free wick.'},
+];
+
+let user=null,cart={},wl={Favorites:[]},wlC=['Favorites'],wtab='Favorites',pa=null,fp=[...P];
+
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nl a').forEach(a=>a.classList.remove('act'));
+  const n=document.getElementById('nl-'+p);if(n)n.classList.add('act');
+  window.scrollTo(0,0);
+  if(p==='home')rHome();
+  if(p==='shop')rShop(P);
+  if(p==='wishlist')rWL();
+  if(p==='cart')rCart();
+  return false;
+}
+function closeMob(){document.getElementById('mm').classList.remove('open');}
+
+function toast(m){
+  const c=document.getElementById('tc'),t=document.createElement('div');
+  t.className='tst';t.textContent=m;c.appendChild(t);
+  setTimeout(()=>t.remove(),3100);
+}
+function bdg(){
+  const cc=Object.values(cart).reduce((s,i)=>s+i.q,0);
+  const wc=wlC.reduce((s,c)=>s+(wl[c]||[]).length,0);
+  const cb=document.getElementById('cb'),wb=document.getElementById('wb');
+  cc>0?(cb.classList.remove('hidden'),cb.textContent=cc):cb.classList.add('hidden');
+  wc>0?(wb.classList.remove('hidden'),wb.textContent=wc):wb.classList.add('hidden');
+}
+
+function openLogin(){document.getElementById('lm').classList.remove('hidden');}
+function closeLogin(){document.getElementById('lm').classList.add('hidden');}
+function swL(t,el){
+  document.querySelectorAll('.lt').forEach(x=>x.classList.remove('act'));el.classList.add('act');
+  document.getElementById('lf').classList.toggle('hidden',t!=='l');
+  document.getElementById('rf').classList.toggle('hidden',t!=='r');
+}
+function doLogin(){
+  const e=document.getElementById('le').value.trim(),p=document.getElementById('lp').value.trim();
+  if(!e||!p){toast('⚠️ Enter email and password.');return;}
+  setU(e.split('@')[0]);closeLogin();toast('👋 Welcome back, '+user+'!');
+  if(pa){pa();pa=null;}
+}
+function doReg(){
+  const n=document.getElementById('rn').value.trim(),e=document.getElementById('re').value.trim(),p=document.getElementById('rp').value.trim();
+  if(!n||!e||!p){toast('⚠️ Fill all fields.');return;}
+  if(p.length<6){toast('⚠️ Password min. 6 chars.');return;}
+  setU(n.split(' ')[0]);closeLogin();toast('🎉 Welcome, '+user+'!');
+  if(pa){pa();pa=null;}
+}
+function setU(n){
+  user=n;
+  document.getElementById('lbtn').classList.add('hidden');
+  const ud=document.getElementById('ud');ud.classList.remove('hidden');ud.style.display='flex';
+  document.getElementById('uname').textContent=n;
+}
+function logout(){user=null;document.getElementById('lbtn').classList.remove('hidden');document.getElementById('ud').classList.add('hidden');toast('👋 Logged out!');}
+function need(fn){user?fn():(pa=fn,openLogin());}
+
+function addCart(id){
+  need(()=>{
+    const p=P.find(x=>x.id===id);if(!p)return;
+    cart[id]?cart[id].q++:cart[id]={p,q:1};
+    toast('🛒 "'+p.name+'" added!');bdg();
+  });
+}
+function remCart(id){delete cart[id];bdg();rCart();toast('✓ Removed.');}
+function updQ(id,d){if(!cart[id])return;cart[id].q=Math.max(1,cart[id].q+d);rCart();bdg();}
+
+function togWL(id){
+  need(()=>{
+    const p=P.find(x=>x.id===id);
+    if(!wl[wtab])wl[wtab]=[];
+    const i=wl[wtab].findIndex(x=>x.id===id);
+    if(i>-1){wl[wtab].splice(i,1);toast('💔 Removed from '+wtab);}
+    else{wl[wtab].push(p);toast('❤️ Added to '+wtab+'!');}
+    bdg();
+    document.querySelectorAll('[data-w="'+id+'"]').forEach(b=>{
+      const on=isWL(id);b.classList.toggle('on',on);
+      b.innerHTML=on?'<i class="fa-solid fa-heart"></i>':'<i class="fa-regular fa-heart"></i>';
+    });
+    if(document.getElementById('page-wishlist').classList.contains('active'))rWL();
+  });
+}
+function isWL(id){return wlC.some(c=>(wl[c]||[]).some(p=>p.id===id));}
+function remWL(id,t){wl[t]=(wl[t]||[]).filter(p=>p.id!==id);bdg();rWL();toast('✓ Removed.');}
+
+function card(p,isW=false,t=''){
+  const on=isWL(p.id);
+  return`<div class="${isW?'wcw':''}">
+    ${isW?`<button class="wr" onclick="remWL(${p.id},'${t}')"><i class="fa-solid fa-xmark"></i></button>`:''}
+    <div class="pc">
+      <div class="pimg">
+        ${p.e}
+        ${p.badge?`<span class="pbdg">${p.badge}</span>`:''}
+      </div>
+      <div class="pb">
+        <div class="pct">${p.cat}</div>
+        <div class="pn">${p.name}</div>
+        <div class="pd">${p.desc.substring(0,72)}…</div>
+        <div class="ppr">
+          <div class="pp">₹${p.price.toLocaleString('en-IN')}<span class="po">₹${p.orig.toLocaleString('en-IN')}</span></div>
+          <div class="pst">${'★'.repeat(Math.floor(p.r))} <small style="color:var(--gray);font-size:0.7rem;">${p.r}</small></div>
+        </div>
+        <div class="pf">
+          <button class="bd" onclick="openM(${p.id})">More Details</button>
+          <button class="bw2 ${on?'on':''}" data-w="${p.id}" onclick="togWL(${p.id})">${on?'<i class="fa-solid fa-heart"></i>':'<i class="fa-regular fa-heart"></i>'}</button>
+          <button class="bc" onclick="addCart(${p.id})"><i class="fa-solid fa-cart-shopping"></i>Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function rHome(){const g=document.getElementById('hg');if(g)g.innerHTML=P.slice(0,9).map(p=>card(p)).join('');}
+function rShop(arr){
+  fp=arr;
+  const g=document.getElementById('sg'),sc=document.getElementById('sc');
+  if(g)g.innerHTML=arr.length?arr.map(p=>card(p)).join(''):`<p style="color:var(--gray);grid-column:1/-1;padding:40px;text-align:center;">No products found.</p>`;
+  if(sc)sc.textContent=arr.length;
+}
+function filt(c,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('act'));btn.classList.add('act');
+  rShop(c==='all'?P:P.filter(p=>p.cat===c));
+}
+function srt(v){
+  let s=[...fp];
+  if(v==='asc')s.sort((a,b)=>a.price-b.price);
+  else if(v==='desc')s.sort((a,b)=>b.price-a.price);
+  else if(v==='name')s.sort((a,b)=>a.name.localeCompare(b.name));
+  rShop(s);
+}
+
+function openM(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const on=isWL(p.id);
+  document.getElementById('mc').innerHTML=`
+    <div class="mim">${p.e}</div>
+    <div class="min2">
+      <div class="mca">${p.cat}</div>
+      <div class="mna">${p.name}</div>
+      <div class="mpr">₹${p.price.toLocaleString('en-IN')}<s>₹${p.orig.toLocaleString('en-IN')}</s></div>
+      <div class="mde">${p.desc}</div>
+      <div class="mme">
+        <div class="mmr"><i class="fa-solid fa-ruler-combined"></i><span>${p.det}</span></div>
+        <div class="mmr"><i class="fa-solid fa-truck-fast"></i><span>Free shipping above ₹2,999</span></div>
+        <div class="mmr"><i class="fa-solid fa-rotate-left"></i><span>30-day hassle-free returns</span></div>
+        <div class="mmr"><i class="fa-solid fa-star" style="color:#f59e0b;"></i><span>Rated ${p.r}/5 by customers</span></div>
+      </div>
+      <div class="mac">
+        <button class="bpr" onclick="addCart(${p.id});document.getElementById('pm').classList.add('hidden')"><i class="fa-solid fa-cart-shopping"></i>Add to Cart</button>
+        <button class="bw2 ${on?'on':''}" data-w="${p.id}" onclick="togWL(${p.id})" style="padding:11px 16px;border-radius:8px;font-size:1rem;">${on?'<i class="fa-solid fa-heart"></i>':'<i class="fa-regular fa-heart"></i>'}</button>
+      </div>
+    </div>`;
+  document.getElementById('pm').classList.remove('hidden');
+}
+
+function rWL(){
+  rWLT();
+  const g=document.getElementById('wg');if(!g)return;
+  const items=wl[wtab]||[];
+  g.innerHTML=items.length?items.map(p=>card(p,true,wtab)).join(''):`
+    <div class="wem">
+      <div><i class="fa-regular fa-heart"></i></div>
+      <h3>Your "${wtab}" list is empty</h3>
+      <p>Browse products and save your favourites here.</p>
+      <button class="bpr" onclick="go('shop')"><i class="fa-solid fa-store"></i> Browse Shop</button>
+    </div>`;
+}
+function rWLT(){
+  const el=document.getElementById('wts');
+  el.innerHTML=wlC.map(c=>`
+    <button class="wt ${c===wtab?'act':''}" onclick="wtab='${c}';rWL()">
+      <i class="fa-${c==='Favorites'?'solid':'regular'} fa-heart"></i>${c}
+      <span class="tc2">${(wl[c]||[]).length}</span>
+    </button>`).join('')+`<button class="acat" onclick="document.getElementById('catm').classList.remove('hidden')"><i class="fa-solid fa-plus"></i> New List</button>`;
+}
+function addCat(){
+  const n=document.getElementById('cin').value.trim();
+  if(!n){toast('⚠️ Enter a name.');return;}
+  if(wlC.includes(n)){toast('⚠️ Already exists.');return;}
+  wlC.push(n);wl[n]=[];wtab=n;
+  document.getElementById('catm').classList.add('hidden');
+  document.getElementById('cin').value='';
+  rWL();toast('✅ "'+n+'" list created!');
+}
+
+let selP='upi';
+function rCart(){
+  const el=document.getElementById('crc');if(!el)return;
+  const items=Object.values(cart);
+  if(!items.length){
+    el.innerHTML=`<div class="cem"><div><i class="fa-solid fa-cart-shopping"></i></div><h3>Your cart is empty</h3><p>Add some products to get started.</p><button class="bpr" onclick="go('shop')" style="margin-top:16px;"><i class="fa-solid fa-store"></i> Browse Shop</button></div>`;
+    return;
+  }
+  const sub=items.reduce((s,i)=>s+i.p.price*i.q,0);
+  const ship=sub>=2999?0:199,tax=Math.round(sub*.05),total=sub+ship+tax;
+  const pays=[
+    {id:'upi',ic:'fa-brands fa-google-pay',lb:'UPI / GPay / PhonePe'},
+    {id:'card',ic:'fa-solid fa-credit-card',lb:'Credit / Debit Card'},
+    {id:'net',ic:'fa-solid fa-building-columns',lb:'Net Banking'},
+    {id:'cod',ic:'fa-solid fa-money-bill-wave',lb:'Cash on Delivery'},
+    {id:'emi',ic:'fa-solid fa-calendar-days',lb:'No-Cost EMI'},
+  ];
+  el.innerHTML=`
+  <div class="crl">
+    <div>
+      ${items.map(({p,q})=>`
+      <div class="cit2">
+        <div class="cii2">${p.e}</div>
+        <div class="cio">
+          <div class="cin3">${p.name}</div>
+          <div class="cica">${p.cat}</div>
+          <div class="cip">₹${p.price.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="qc">
+          <button class="qb" onclick="updQ(${p.id},-1)">−</button>
+          <span class="qn">${q}</span>
+          <button class="qb" onclick="updQ(${p.id},1)">+</button>
+        </div>
+        <div class="cto">₹${(p.price*q).toLocaleString('en-IN')}</div>
+        <button class="crem" onclick="remCart(${p.id})"><i class="fa-solid fa-trash-can"></i></button>
+      </div>`).join('')}
+    </div>
+    <div>
+      <div class="csm">
+        <h3>Order Summary</h3>
+        <div class="sr"><span>Subtotal (${items.length} item${items.length>1?'s':''})</span><strong>₹${sub.toLocaleString('en-IN')}</strong></div>
+        <div class="sr"><span>Shipping</span><strong>${ship===0?'<span style="color:var(--green)">FREE</span>':'₹'+ship}</strong></div>
+        <div class="sr"><span>GST (5%)</span><strong>₹${tax.toLocaleString('en-IN')}</strong></div>
+        <div class="pro"><input type="text" id="pc" placeholder="Promo code"/><button onclick="applyP()">Apply</button></div>
+        <hr class="sdv"/>
+        <div class="stl"><span>Total</span><strong>₹${total.toLocaleString('en-IN')}</strong></div>
+        ${ship>0?`<p style="font-size:0.75rem;color:var(--gray);margin-bottom:14px;">Add ₹${(2999-sub).toLocaleString('en-IN')} more for free shipping!</p>`:''}
+        <button class="chkb" onclick="checkout()"><i class="fa-solid fa-lock"></i>Proceed to Checkout</button>
+        <div class="sn"><i class="fa-solid fa-shield-halved" style="color:var(--green);"></i> 100% Secure & Encrypted</div>
+      </div>
+      <div class="ps">
+        <h3>Payment Method</h3>
+        <div class="po2">
+          ${pays.map(m=>`
+          <label class="pm ${selP===m.id?'sel':''}">
+            <input type="radio" name="pay" value="${m.id}" ${selP===m.id?'checked':''} onchange="selP='${m.id}';document.querySelectorAll('.pm').forEach(x=>x.classList.remove('sel'));this.closest('.pm').classList.add('sel')"/>
+            <i class="${m.ic}"></i><span>${m.lb}</span>
+          </label>`).join('')}
+        </div>
+        <div style="font-size:0.72rem;color:var(--gray);margin:12px 0 8px;">Accepted:</div>
+        <div class="pbd">
+          <span>VISA</span><span>Mastercard</span><span>RuPay</span><span>UPI</span><span>Paytm</span><span>EMI</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function applyP(){
+  const c=document.getElementById('pc').value.trim().toUpperCase();
+  toast(c==='LUMIERE10'?'🎉 Promo applied! (Demo mode)':'⚠️ Invalid. Try: LUMIERE10');
+}
+function checkout(){
+  need(()=>{toast('🛍️ Order placed! (Demo mode)');cart={};bdg();rCart();});
+}
+
+rHome();rShop(P);bdg();
+</script>
+</body>
+</html>
