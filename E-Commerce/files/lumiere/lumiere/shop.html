@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — LUMIÈRE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="tc"></div>
+<div id="nav-placeholder"></div>
+
+<!-- SHOP PAGE -->
+<main>
+  <!-- BANNER -->
+  <div class="pb2">
+    <div class="stag" style="color:#b7e4c7;text-align:center;">Discover & Shop</div>
+    <h1>Our Collection</h1>
+    <p>20 curated products — crafted with care and designed to delight.</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="sbar">
+    <div class="sbi">
+      <div class="fils">
+        <button class="fb act" onclick="filt('all',this)">All</button>
+        <button class="fb" onclick="filt('Decor',this)">Décor</button>
+        <button class="fb" onclick="filt('Lighting',this)">Lighting</button>
+        <button class="fb" onclick="filt('Textiles',this)">Textiles</button>
+        <button class="fb" onclick="filt('Fragrance',this)">Fragrance</button>
+        <button class="fb" onclick="filt('Serveware',this)">Serveware</button>
+      </div>
+      <div class="ssrt">
+        <select id="sort-select" onchange="srt(this.value)">
+          <option value="">Sort by</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="scnt">
+    <p style="font-size:0.82rem;color:var(--gray);margin-bottom:20px;">Showing <strong id="sc">20</strong> products</p>
+    <div class="g3" id="sg"></div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="modals-placeholder"></div>
+<div id="db-status" class="db-status disconnected"><span class="dot"></span> Checking DB…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>window.supabaseClient = window.supabase;</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  renderNav();
+  renderFooter();
+  renderModals();
+
+  let filteredProducts = [...P];
+
+  function rShop(arr) {
+    filteredProducts = arr;
+    const g = document.getElementById('sg');
+    const sc = document.getElementById('sc');
+    if (g) g.innerHTML = arr.length
+      ? arr.map(p => card(p)).join('')
+      : `<p style="color:var(--gray);grid-column:1/-1;padding:40px;text-align:center;">No products found.</p>`;
+    if (sc) sc.textContent = arr.length;
+  }
+
+  function filt(cat, btn) {
+    document.querySelectorAll('.fb').forEach(b => b.classList.remove('act'));
+    btn.classList.add('act');
+    document.getElementById('sort-select').value = '';
+    rShop(cat === 'all' ? [...P] : P.filter(p => p.cat === cat));
+  }
+
+  function srt(v) {
+    let s = [...filteredProducts];
+    if (v === 'asc') s.sort((a, b) => a.price - b.price);
+    else if (v === 'desc') s.sort((a, b) => b.price - a.price);
+    else if (v === 'name') s.sort((a, b) => a.name.localeCompare(b.name));
+    else if (v === 'rating') s.sort((a, b) => b.r - a.r);
+    const g = document.getElementById('sg');
+    if (g) g.innerHTML = s.map(p => card(p)).join('');
+  }
+
+  // Initial render — try Supabase first, fallback to local
+  async function loadProducts() {
+    if (supabase) {
+      try {
+        const { data, error } = await supabase.from('products').select('*');
+        if (!error && data && data.length > 0) {
+          // Map Supabase columns to local format
+          const remoteP = data.map(d => ({
+            id: d.id, name: d.name, cat: d.category, price: d.price,
+            orig: d.original_price, badge: d.badge || '', e: d.emoji || '📦',
+            r: d.rating || 4.5, desc: d.description || '', det: d.details || ''
+          }));
+          rShop(remoteP);
+          return;
+        }
+      } catch (e) { /* fallback to local */ }
+    }
+    rShop([...P]); // local fallback
+  }
+
+  loadProducts();
+</script>
+</body>
+</html>

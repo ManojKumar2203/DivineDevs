@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist — LUMIÈRE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="tc"></div>
+<div id="nav-placeholder"></div>
+
+<!-- WISHLIST PAGE -->
+<main>
+  <div class="wp">
+    <div class="wh">
+      <h2><i class="fa-regular fa-heart" style="color:var(--orange);margin-right:8px;"></i>My Wishlist</h2>
+      <button class="bpr" onclick="go('shop')"><i class="fa-solid fa-plus"></i> Browse Products</button>
+    </div>
+    <div class="wts" id="wts"></div>
+    <div class="g3" id="wg"></div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="modals-placeholder"></div>
+<div id="db-status" class="db-status disconnected"><span class="dot"></span> Checking DB…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>window.supabaseClient = window.supabase;</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  renderNav();
+  renderFooter();
+  renderModals();
+
+  function rWL() {
+    rWLT();
+    const g = document.getElementById('wg'); if (!g) return;
+    const items = wl[wtab] || [];
+    g.innerHTML = items.length
+      ? items.map(p => card(p, true, wtab)).join('')
+      : `<div class="wem">
+           <div><i class="fa-regular fa-heart"></i></div>
+           <h3>Your "${wtab}" list is empty</h3>
+           <p>Browse products and save your favourites here.</p>
+           <button class="bpr" onclick="go('shop')"><i class="fa-solid fa-store"></i> Browse Shop</button>
+         </div>`;
+  }
+
+  function rWLT() {
+    const el = document.getElementById('wts');
+    el.innerHTML = wlC.map(c => `
+      <button class="wt ${c === wtab ? 'act' : ''}" onclick="wtab='${c}';rWL()">
+        <i class="fa-${c === 'Favorites' ? 'solid' : 'regular'} fa-heart"></i>${c}
+        <span class="tc2">${(wl[c] || []).length}</span>
+      </button>`).join('')
+      + `<button class="acat" onclick="document.getElementById('catm').classList.remove('hidden')"><i class="fa-solid fa-plus"></i> New List</button>`;
+  }
+
+  function addCat() {
+    const n = document.getElementById('cin').value.trim();
+    if (!n) { toast('⚠️ Enter a name.'); return; }
+    if (wlC.includes(n)) { toast('⚠️ Already exists.'); return; }
+    wlC.push(n); wl[n] = []; wtab = n;
+    document.getElementById('catm').classList.add('hidden');
+    document.getElementById('cin').value = '';
+    saveState(); rWL(); toast('✅ "' + n + '" list created!');
+  }
+
+  // Check login
+  if (!user) {
+    document.querySelector('.wp').innerHTML = `
+      <div style="text-align:center;padding:80px 20px;">
+        <i class="fa-regular fa-heart" style="font-size:3rem;color:var(--border);margin-bottom:16px;display:block;"></i>
+        <h2 style="font-size:1.3rem;margin-bottom:8px;color:var(--dark);">Sign in to see your wishlist</h2>
+        <p style="color:var(--gray);font-size:0.88rem;margin-bottom:24px;">Save your favourite LUMIÈRE pieces and access them anytime.</p>
+        <button class="bpr" onclick="openLogin()" style="margin:0 auto;"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+      </div>`;
+  } else {
+    rWL();
+  }
+</script>
+</body>
+</html>

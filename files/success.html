@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Message Sent! - Divine Devs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--bg:#04060f;--bg2:#080c1a;--surface:rgba(255,255,255,.03);--border:rgba(255,255,255,.07);--cyan:#00d4ff;--violet:#7c3aed;--gold:#f59e0b;--text:#e8eaf2;--muted:#6b7280;--font-display:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;overflow:hidden;}
+    #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+    body::after{content:'';position:fixed;inset:0;z-index:1;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+    .success-wrap{position:relative;z-index:2;max-width:560px;}
+    .checkmark{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;margin:0 auto 2.5rem;font-size:2.5rem;animation:popIn .6s cubic-bezier(.175,.885,.32,1.275) both;box-shadow:0 0 60px rgba(0,212,255,.4);}
+    @keyframes popIn{0%{transform:scale(0);opacity:0;}100%{transform:scale(1);opacity:1;}}
+    h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;margin-bottom:1rem;animation:fadeUp .7s .3s both;}
+    .grad-text{background:linear-gradient(135deg,var(--cyan) 0%,#a78bfa 50%,var(--cyan) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shine 4s linear infinite;}
+    @keyframes shine{to{background-position:200% center;}}
+    p{color:var(--muted);font-size:1.1rem;line-height:1.7;margin-bottom:.75rem;animation:fadeUp .7s .4s both;}
+    .highlight{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:12px;padding:1.25rem 1.5rem;margin:2rem 0;animation:fadeUp .7s .5s both;}
+    .highlight p{color:var(--text);font-size:.9rem;margin:0;}
+    .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .7s .6s both;}
+    .btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff;font-family:var(--font-body);font-weight:600;font-size:.9rem;text-decoration:none;transition:opacity .2s,transform .2s;}
+    .btn-primary:hover{opacity:.9;transform:translateY(-1px);}
+    .btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;border-radius:8px;background:transparent;color:var(--cyan);font-family:var(--font-body);font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid rgba(0,212,255,.4);transition:all .2s;}
+    .btn-outline:hover{background:rgba(0,212,255,.08);}
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+    /* particles */
+    .particle{position:fixed;pointer-events:none;border-radius:50%;animation:rise linear forwards;}
+    @keyframes rise{0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-100vh) scale(0);opacity:0;}}
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="success-wrap">
+  <div class="checkmark">🎉</div>
+  <h1>Message <span class="grad-text">Received!</span></h1>
+  <p>Thank you for reaching out to Divine Devs. We're thrilled to hear about your project!</p>
+  <p>Our team will review your message and get back to you with a personalized response.</p>
+  <div class="highlight">
+    <p>⏱ <strong>Expected response:</strong> Within 24 hours on business days. For urgent inquiries, call us at <strong>+91 9498063395</strong> or WhatsApp us.</p>
+  </div>
+  <div class="actions">
+    <a href="index.html" class="btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+    <a href="service.html" class="btn-outline"><i class="fa-solid fa-list"></i> Our Services</a>
+  </div>
+</div>
+<script>
+const canvas=document.getElementById('bg-canvas');const ctx=canvas.getContext('2d');let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+const orbs=[{x:.3,y:.4,r:350,c:'0,212,255',s:.0003},{x:.7,y:.6,r:300,c:'124,58,237',s:.0004}];
+function draw(){ctx.clearRect(0,0,W,H);orbs.forEach((o,i)=>{const x=(o.x+Math.sin(Date.now()*o.s+i)*.1)*W;const y=(o.y+Math.cos(Date.now()*o.s+i*2)*.08)*H;const g=ctx.createRadialGradient(x,y,0,x,y,o.r);g.addColorStop(0,`rgba(${o.c},.12)`);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,o.r,0,Math.PI*2);ctx.fill();});requestAnimationFrame(draw);}
+draw();
+// confetti particles
+const cols=['0,212,255','167,139,250','245,158,11'];
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');
+  p.classList.add('particle');
+  const size=Math.random()*8+3;
+  const col=cols[Math.floor(Math.random()*cols.length)];
+  Object.assign(p.style,{
+    width:size+'px',height:size+'px',
+    background:`rgba(${col},.8)`,
+    left:Math.random()*100+'vw',
+    bottom:'-10px',
+    animationDuration:(Math.random()*3+2)+'s',
+    animationDelay:(Math.random()*2)+'s',
+  });
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>

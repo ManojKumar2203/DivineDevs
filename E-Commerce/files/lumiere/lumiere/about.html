@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — LUMIÈRE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="tc"></div>
+<div id="nav-placeholder"></div>
+
+<!-- ABOUT PAGE -->
+<main>
+  <!-- BANNER -->
+  <div class="pb2">
+    <div class="stag" style="color:#b7e4c7;text-align:center;">Our Story</div>
+    <h1>Where Luxury Meets Purposeful Design</h1>
+    <p>We don't just sell products — we craft experiences that transform spaces.</p>
+  </div>
+
+  <!-- STORY SECTION -->
+  <div class="str">
+    <div class="stri">
+      <div class="strb">
+        🏛️
+        <div class="stracc">
+          <div class="n">15+</div>
+          <div class="t">YEARS EXCELLENCE</div>
+        </div>
+      </div>
+      <div class="strt">
+        <div class="stag">The Beginning</div>
+        <h2>A Vision Born from Passion</h2>
+        <p>Founded in 2008 by Ariana Laurent in Chennai, LUMIÈRE started as a boutique with one big dream — to bring world-class luxury to discerning customers who appreciate the finer things.</p>
+        <p>From handcrafted lamps, we've grown into a full lifestyle brand trusted by 12,000+ customers. Our journey is guided by quality, aesthetics, and genuine customer relationships.</p>
+        <p>Today, LUMIÈRE collaborates with 80+ artisan studios across 20 countries — each piece telling its own beautiful story.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+          <button class="bpr" onclick="go('shop')"><i class="fa-solid fa-store"></i> Shop Now</button>
+          <button style="padding:11px 22px;border-radius:8px;border:1.5px solid var(--green);color:var(--green);background:transparent;font-size:0.85rem;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;" onclick="go('contact')"><i class="fa-solid fa-envelope"></i> Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="vls">
+    <div class="sh">
+      <div class="stag">What We Stand For</div>
+      <h2 class="stitle">Our Core Values</h2>
+    </div>
+    <div class="vg">
+      <div class="vc">
+        <div class="vi"><i class="fa-solid fa-gem"></i></div>
+        <h3>Uncompromising Quality</h3>
+        <p>Every product passes a 12-step quality assessment. We only deliver what we'd proudly keep in our own homes.</p>
+      </div>
+      <div class="vc">
+        <div class="vi"><i class="fa-solid fa-leaf"></i></div>
+        <h3>Sustainability First</h3>
+        <p>From responsibly sourced materials to biodegradable packaging — our planet's wellbeing is central to everything we create.</p>
+      </div>
+      <div class="vc">
+        <div class="vi"><i class="fa-solid fa-users"></i></div>
+        <h3>Artisan Partnership</h3>
+        <p>We directly partner with skilled artisans, ensuring fair compensation and preserving traditional craftsmanship.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="sec" style="background:var(--white);">
+    <div class="si">
+      <div class="sh">
+        <div class="stag">The People Behind LUMIÈRE</div>
+        <h2 class="stitle">Meet Our Team</h2>
+      </div>
+      <div class="tg">
+        <div class="tc"><div class="tav">👩‍💼</div><div class="tinf"><h4>Ariana Laurent</h4><p>Founder & CEO</p></div></div>
+        <div class="tc"><div class="tav">👨‍🎨</div><div class="tinf"><h4>Marcus Chen</h4><p>Creative Director</p></div></div>
+        <div class="tc"><div class="tav">👩‍💻</div><div class="tinf"><h4>Priya Nair</h4><p>Head of Operations</p></div></div>
+        <div class="tc"><div class="tav">👨‍🔬</div><div class="tinf"><h4>David Osei</h4><p>Quality Director</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAND -->
+  <div class="ab">
+    <div class="abi">
+      <div class="abt">
+        <div class="stag" style="color:#b7e4c7;">By The Numbers</div>
+        <h2>Trusted Worldwide <span>By Thousands</span></h2>
+        <p>Our numbers speak for themselves — a community of discerning customers who expect nothing but the best.</p>
+      </div>
+      <div class="abf">
+        <div class="abfi"><i class="fa-solid fa-users"></i><h5>12,000+</h5><p>Happy customers across India & beyond.</p></div>
+        <div class="abfi"><i class="fa-solid fa-store"></i><h5>80+ Studios</h5><p>Artisan partners across 20 countries.</p></div>
+        <div class="abfi"><i class="fa-solid fa-box-open"></i><h5>500+ Products</h5><p>Curated luxury pieces launched since 2008.</p></div>
+        <div class="abfi"><i class="fa-solid fa-star"></i><h5>4.8 Rating</h5><p>Average customer satisfaction score.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="modals-placeholder"></div>
+<div id="db-status" class="db-status disconnected"><span class="dot"></span> Checking DB…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>window.supabaseClient = window.supabase;</script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>renderNav(); renderFooter(); renderModals();</script>
+</body>
+</html>

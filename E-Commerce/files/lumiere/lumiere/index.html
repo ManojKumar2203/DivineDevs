@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMIÈRE — Premium Lifestyle Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="tc"></div>
+<div id="nav-placeholder"></div>
+
+<!-- HOME PAGE -->
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hi">
+      <div>
+        <p style="font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:12px;">Premium Lifestyle Store</p>
+        <h1>Elevate Every <span>Moment</span> In Your Space</h1>
+        <p>LUMIÈRE brings you handcrafted luxury home décor and lifestyle essentials — designed for those who believe every corner tells a story.</p>
+        <div class="hbtns">
+          <button class="bw" onclick="go('shop')"><i class="fa-solid fa-store"></i> Shop Now</button>
+          <button class="bow" onclick="go('about')">Our Story</button>
+        </div>
+      </div>
+      <div class="hcards">
+        <div class="hc"><i class="fa-solid fa-award"></i><h4>Award Winning</h4><p>Recognized globally for outstanding craftsmanship.</p></div>
+        <div class="hc"><i class="fa-solid fa-leaf"></i><h4>Eco-Conscious</h4><p>Sustainably sourced, planet-first approach.</p></div>
+        <div class="hc"><i class="fa-solid fa-truck-fast"></i><h4>Fast Shipping</h4><p>Express delivery in 2–4 days.</p></div>
+        <div class="hc"><i class="fa-solid fa-headset"></i><h4>24/7 Support</h4><p>Dedicated support at your service.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="sec" style="background:var(--white);">
+    <div class="si">
+      <div class="sh">
+        <div class="stag">Curated For You</div>
+        <h2 class="stitle">Featured Products</h2>
+        <p class="ssub">Handpicked luxury pieces designed to elevate your everyday living.</p>
+      </div>
+      <div class="g3" id="hg"></div>
+      <div style="text-align:center;margin-top:36px;">
+        <button class="bpr" onclick="go('shop')">View All 20 Products <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT BAND -->
+  <div class="ab">
+    <div class="abi">
+      <div class="abt">
+        <div class="stag" style="color:#b7e4c7;">Who We Are</div>
+        <h2>Crafting Luxury <span>Since 2008</span></h2>
+        <p>LUMIÈRE was born from a simple belief — your home should reflect your finest self. We source the most exquisite materials from artisans across the globe, trusted by 12,000+ customers.</p>
+        <button class="bw" onclick="go('about')" style="margin-top:4px;"><i class="fa-solid fa-book-open"></i> Our Story</button>
+      </div>
+      <div class="abf">
+        <div class="abfi"><i class="fa-solid fa-gem"></i><h5>Premium Quality</h5><p>12 quality checks before reaching you.</p></div>
+        <div class="abfi"><i class="fa-solid fa-handshake"></i><h5>Artisan Made</h5><p>80+ studios across 20 countries.</p></div>
+        <div class="abfi"><i class="fa-solid fa-recycle"></i><h5>Sustainable</h5><p>Carbon-neutral, eco-friendly packaging.</p></div>
+        <div class="abfi"><i class="fa-solid fa-rotate-left"></i><h5>Easy Returns</h5><p>30-day hassle-free returns.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="modals-placeholder"></div>
+<div id="db-status" class="db-status disconnected"><span class="dot"></span> Checking DB…</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" id="supabase-cdn"></script>
+<script>window.supabaseClient = window.supabase;</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  renderNav();
+  renderFooter();
+  renderModals();
+
+  // Render featured products
+  document.getElementById('hg').innerHTML = P.slice(0, 9).map(p => card(p)).join('');
+</script>
+</body>
+</html>

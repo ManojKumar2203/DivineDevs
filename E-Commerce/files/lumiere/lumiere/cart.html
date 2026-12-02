@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart — LUMIÈRE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="tc"></div>
+<div id="nav-placeholder"></div>
+
+<!-- CART PAGE -->
+<main>
+  <div class="crp">
+    <h2><i class="fa-solid fa-cart-shopping" style="color:var(--orange);margin-right:8px;"></i>My Cart</h2>
+    <div id="crc"></div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="modals-placeholder"></div>
+<div id="db-status" class="db-status disconnected"><span class="dot"></span> Checking DB…</div>
+
+<!-- Razorpay SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>window.supabaseClient = window.supabase;</script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  renderNav();
+  renderFooter();
+  renderModals();
+
+  let selP = 'upi';
+
+  function rCart() {
+    const el = document.getElementById('crc'); if (!el) return;
+    const items = Object.values(cart);
+
+    if (!items.length) {
+      el.innerHTML = `
+        <div class="cem">
+          <div><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3>Your cart is empty</h3>
+          <p>Add some products to get started.</p>
+          <button class="bpr" onclick="go('shop')" style="margin:16px auto 0;"><i class="fa-solid fa-store"></i> Browse Shop</button>
+        </div>`;
+      return;
+    }
+
+    const sub = items.reduce((s, i) => s + i.p.price * i.q, 0);
+    const ship = sub >= 2999 ? 0 : 199;
+    const tax = Math.round(sub * 0.05);
+    const total = sub + ship + tax;
+
+    const pays = [
+      { id: 'upi',  ic: 'fa-brands fa-google-pay',       lb: 'UPI / GPay / PhonePe' },
+      { id: 'card', ic: 'fa-solid fa-credit-card',        lb: 'Credit / Debit Card' },
+      { id: 'net',  ic: 'fa-solid fa-building-columns',   lb: 'Net Banking' },
+      { id: 'cod',  ic: 'fa-solid fa-money-bill-wave',    lb: 'Cash on Delivery' },
+      { id: 'emi',  ic: 'fa-solid fa-calendar-days',      lb: 'No-Cost EMI' },
+    ];
+
+    el.innerHTML = `
+    <div class="crl">
+      <div>
+        ${items.map(({ p, q }) => `
+        <div class="cit2">
+          <div class="cii2">${p.e}</div>
+          <div class="cio">
+            <div class="cin3">${p.name}</div>
+            <div class="cica">${p.cat}</div>
+            <div class="cip">₹${p.price.toLocaleString('en-IN')}</div>
+          </div>
+          <div class="qc">
+            <button class="qb" onclick="updQ(${p.id},-1)">−</button>
+            <span class="qn">${q}</span>
+            <button class="qb" onclick="updQ(${p.id},1)">+</button>
+          </div>
+          <div class="cto">₹${(p.price * q).toLocaleString('en-IN')}</div>
+          <button class="crem" onclick="remCart(${p.id})"><i class="fa-solid fa-trash-can"></i></button>
+        </div>`).join('')}
+      </div>
+
+      <div>
+        <!-- ORDER SUMMARY -->
+        <div class="csm">
+          <h3>Order Summary</h3>
+          <div class="sr"><span>Subtotal (${items.length} item${items.length > 1 ? 's' : ''})</span><strong>₹${sub.toLocaleString('en-IN')}</strong></div>
+          <div class="sr"><span>Shipping</span><strong>${ship === 0 ? '<span style="color:var(--green)">FREE</span>' : '₹' + ship}</strong></div>
+          <div class="sr"><span>GST (5%)</span><strong>₹${tax.toLocaleString('en-IN')}</strong></div>
+          <div class="pro">
+            <input type="text" id="pc" placeholder="Promo code"/>
+            <button onclick="applyP()">Apply</button>
+          </div>
+          <hr class="sdv"/>
+          <div class="stl">
+            <span>Total</span>
+            <strong>₹${total.toLocaleString('en-IN')}</strong>
+          </div>
+          ${ship > 0 ? `<p style="font-size:0.75rem;color:var(--gray);margin-bottom:14px;">Add ₹${(2999 - sub).toLocaleString('en-IN')} more for free shipping!</p>` : ''}
+          <button class="chkb" onclick="checkout(${total})">
+            <i class="fa-solid fa-lock"></i>Proceed to Checkout
+          </button>
+          <div class="sn"><i class="fa-solid fa-shield-halved" style="color:var(--green);"></i> 100% Secure & Encrypted</div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="ps">
+          <h3>Payment Method</h3>
+          <div class="po2">
+            ${pays.map(m => `
+            <label class="pm ${selP === m.id ? 'sel' : ''}">
+              <input type="radio" name="pay" value="${m.id}" ${selP === m.id ? 'checked' : ''}
+                onchange="selP='${m.id}';document.querySelectorAll('.pm').forEach(x=>x.classList.remove('sel'));this.closest('.pm').classList.add('sel')"/>
+              <i class="${m.ic}"></i><span>${m.lb}</span>
+            </label>`).join('')}
+          </div>
+          <div style="font-size:0.72rem;color:var(--gray);margin:12px 0 8px;">Accepted:</div>
+          <div class="pbd">
+            <span>VISA</span><span>Mastercard</span><span>RuPay</span>
+            <span>UPI</span><span>Net Banking</span><span>EMI</span>
+          </div>
+          <!-- Razorpay branding -->
+          <div style="display:flex;align-items:center;gap:8px;margin-top:16px;padding:10px 14px;background:var(--light);border-radius:8px;border:1px solid var(--border);">
+            <svg width="20" height="20" viewBox="0 0 30 30" fill="none"><path d="M14.9 0L0 19.5h11.8L8.4 30l21.1-16.8H17.9z" fill="#3395FF"/></svg>
+            <span style="font-size:0.75rem;color:var(--gray);">Powered by <strong style="color:#3395FF;">Razorpay</strong> — India's most trusted payment gateway</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function checkout(total) {
+    if (!user) { openLogin(); return; }
+    if (selP === 'cod') {
+      handleCOD(total);
+      return;
+    }
+    const items = Object.values(cart).map(({ p, q }) => ({ id: p.id, name: p.name, qty: q, price: p.price }));
+    initiateRazorpay(total, items);
+  }
+
+  async function handleCOD(total) {
+    const orderId = 'ORD-COD-' + Date.now();
+    if (supabase) {
+      try {
+        await supabase.from('orders').insert({
+          order_id: orderId,
+          user_name: user,
+          items: JSON.stringify(Object.values(cart).map(({ p, q }) => ({ id: p.id, name: p.name, qty: q, price: p.price }))),
+          total_amount: total,
+          status: 'cod_pending',
+          payment_method: 'cod',
+          created_at: new Date().toISOString()
+        });
+      } catch (e) { console.warn('COD order save failed:', e); }
+    }
+    cart = {};
+    saveState();
+    const el = document.getElementById('crc');
+    el.innerHTML = `
+      <div class="order-success" style="grid-column:1/-1;">
+        <div class="check"><i class="fa-solid fa-check"></i></div>
+        <h2>Order Placed Successfully! 🎉</h2>
+        <p>Thank you, <strong>${user}</strong>! Your COD order <strong>#${orderId}</strong> has been confirmed.<br>
+        Pay <strong>₹${total.toLocaleString('en-IN')}</strong> when your order arrives.</p>
+        <p style="color:var(--green);font-weight:500;">Expected delivery: 2–4 business days</p>
+        <button class="bpr" onclick="go('shop')" style="margin:0 auto;"><i class="fa-solid fa-store"></i> Continue Shopping</button>
+      </div>`;
+    bdg();
+    toast('📦 Cash on Delivery order confirmed!');
+  }
+
+  rCart();
+</script>
+</body>
+</html>

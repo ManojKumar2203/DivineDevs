@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Divine Devs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--bg:#04060f;--bg2:#080c1a;--surface:rgba(255,255,255,.03);--border:rgba(255,255,255,.07);--cyan:#00d4ff;--violet:#7c3aed;--gold:#f59e0b;--text:#e8eaf2;--muted:#6b7280;--font-display:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden;}
+    #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+    body::after{content:'';position:fixed;inset:0;z-index:1;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+    .container{max-width:1200px;margin:0 auto;padding:0 2rem;}
+    .z-main{position:relative;z-index:2;}
+    h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;}
+    .grad-text{background:linear-gradient(135deg,var(--cyan) 0%,#a78bfa 50%,var(--cyan) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shine 4s linear infinite;}
+    @keyframes shine{to{background-position:200% center;}}
+    header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);background:rgba(4,6,15,.75);border-bottom:1px solid var(--border);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;}
+    .logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--cyan),var(--violet));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:.85rem;color:#fff;flex-shrink:0;}
+    .logo-text{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--text);}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+    .nav-links a:hover{color:var(--text);}.nav-links a:hover::after{transform:scaleX(1);}
+    .btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff;font-family:var(--font-body);font-weight:600;font-size:.875rem;text-decoration:none;border:none;cursor:pointer;transition:opacity .2s,transform .2s,box-shadow .3s;}
+    .btn-primary:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,212,255,.3);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;}
+    #mobile-menu{display:none;flex-direction:column;gap:1rem;padding:1.5rem 2rem;background:rgba(4,6,15,.98);border-top:1px solid var(--border);}
+    #mobile-menu.open{display:flex;}
+    #mobile-menu a{color:var(--muted);text-decoration:none;font-weight:500;padding:.5rem 0;border-bottom:1px solid var(--border);}
+    .section-tag{display:inline-block;padding:.3rem .9rem;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);color:#a78bfa;border-radius:100px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    /* page hero */
+    .page-hero{padding:6rem 0 4rem;text-align:center;}
+    .page-hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;margin-bottom:1rem;}
+    .page-hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto;}
+    /* contact layout */
+    .contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;align-items:start;padding:0 0 6rem;}
+    .contact-info h3{font-size:1.4rem;margin-bottom:1.5rem;}
+    .contact-item{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start;}
+    .contact-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;color:var(--cyan);flex-shrink:0;}
+    .contact-item h4{font-size:.875rem;font-weight:600;margin-bottom:.2rem;}
+    .contact-item p{color:var(--muted);font-size:.875rem;}
+    .contact-item a{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s;}
+    .contact-item a:hover{color:var(--cyan);}
+    /* form */
+    .contact-form{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:2.5rem;backdrop-filter:blur(20px);}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-group{margin-bottom:1.25rem;}
+    .form-group label{display:block;font-size:.825rem;font-weight:500;color:var(--muted);margin-bottom:.5rem;letter-spacing:.03em;}
+    .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;color:var(--text);font-family:var(--font-body);font-size:.9rem;transition:border-color .2s,box-shadow .2s;outline:none;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(0,212,255,.5);box-shadow:0 0 0 3px rgba(0,212,255,.08);}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted);}
+    .form-group select{appearance:none;cursor:pointer;}
+    .form-group select option{background:#1a1a2e;color:var(--text);}
+    .form-group textarea{resize:vertical;min-height:120px;}
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem 0;}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .footer-bottom p{color:var(--muted);font-size:.825rem;}
+    .footer-bottom a{color:var(--muted);text-decoration:none;font-size:.825rem;}
+    .fab-group{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:200;}
+    .fab{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;border:none;cursor:pointer;font-size:1.1rem;transition:transform .2s;}
+    .fab:hover{transform:scale(1.1);}
+    .fab-wa{background:#25D366;}.fab-phone{background:var(--violet);}.fab-top{background:#1e293b;}
+    .cursor-glow{width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.06),transparent 70%);position:fixed;pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left .1s,top .1s;}
+    .success-msg{display:none;text-align:center;padding:2rem;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);border-radius:14px;margin-top:1rem;}
+    .success-msg h4{color:var(--cyan);margin-bottom:.5rem;}
+    .success-msg p{color:var(--muted);font-size:.9rem;}
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}.nav-links{display:none;}.nav-cta{display:none;}.hamburger{display:flex;}}
+  </style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="bg-canvas"></canvas>
+<header>
+  <div class="container">
+    <div class="nav-inner z-main">
+      <a href="index.html" class="logo"><div class="logo-icon">DD</div><span class="logo-text">Divine Devs</span></a>
+      <nav><ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+        <li><a href="project.html">Portfolio</a></li><li><a href="service.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></nav>
+      <a href="contact.html" class="btn-primary nav-cta">Request Quote <i class="fa-solid fa-arrow-right"></i></a>
+      <button class="hamburger" id="menuBtn"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="project.html">Portfolio</a><a href="service.html">Services</a><a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn-primary" style="text-align:center;justify-content:center;">Request Quote</a>
+  </div>
+</header>
+
+<main class="z-main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-tag reveal">Get In Touch</div>
+      <h1 class="reveal" style="transition-delay:.1s">Let's Build <span class="grad-text">Something</span><br>Amazing</h1>
+      <p class="reveal" style="transition-delay:.2s">Ready to transform your idea into reality? Tell us about your project and we'll get back within 24 hours.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3>Reach Out Directly</h3>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4>Email Us</h4>
+            <a href="mailto:info@divinedevs.com">info@divinedevs.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h4>Call Us</h4>
+            <a href="tel:+919498063395">+91 9498063395</a><br>
+            <a href="tel:+918608076007">+91 8608076007</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/918608076007" target="_blank">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>Our Location</h4>
+            <p>Iyyappanthangal, Chennai<br>Tamil Nadu, India — 600056</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem;padding:1.5rem;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);border-radius:14px;">
+          <h4 style="font-size:.875rem;margin-bottom:.5rem;">⏱ Response Time</h4>
+          <p style="color:var(--muted);font-size:.825rem;">We typically respond within <strong style="color:var(--cyan);">24 hours</strong>. For urgent inquiries, please call or WhatsApp us directly.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="contact-form">
+          <h3 style="font-size:1.4rem;margin-bottom:.5rem;">Send a Message</h3>
+          <p style="color:var(--muted);font-size:.875rem;margin-bottom:1.5rem;">Fill out the form and our team will get back to you shortly.</p>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" name="firstName" placeholder="John" required/>
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" name="lastName" placeholder="Doe" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="john@example.com" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+91 00000 00000"/>
+            </div>
+            <div class="form-group">
+              <label>Service Interested In *</label>
+              <select name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option>Web Development</option>
+                <option>Digital Marketing</option>
+                <option>UI/UX Design</option>
+                <option>CAD Design & 3D Modelling</option>
+                <option>Graphic Design</option>
+                <option>Data & Business Analysis</option>
+                <option>Multiple Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Budget Range</label>
+              <select name="budget">
+                <option value="" disabled selected>Select budget range...</option>
+                <option>Under ₹25,000</option>
+                <option>₹25,000 – ₹75,000</option>
+                <option>₹75,000 – ₹2,00,000</option>
+                <option>₹2,00,000 – ₹5,00,000</option>
+                <option>₹5,00,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tell Us About Your Project *</label>
+              <textarea name="message" placeholder="Describe your project, goals, timeline, and any specific requirements..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:.85rem;font-size:1rem;">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="success-msg" id="successMsg">
+            <h4>🎉 Message Sent!</h4>
+            <p>Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom reveal">
+      <p>© 2026 Divine Devs. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-group">
+  <a href="https://wa.me/918608076007" target="_blank" class="fab fab-wa"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="tel:+918608076007" class="fab fab-phone"><i class="fa-solid fa-phone"></i></a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fab fab-top"><i class="fa-solid fa-arrow-up"></i></button>
+</div>
+
+<script>
+const glow=document.getElementById('cursorGlow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('mobile-menu').classList.toggle('open');});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const canvas=document.getElementById('bg-canvas');const ctx=canvas.getContext('2d');let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+const orbs=[{x:.1,y:.2,r:300,c:'0,212,255',s:.0003},{x:.9,y:.8,r:280,c:'124,58,237',s:.0004}];
+function draw(){ctx.clearRect(0,0,W,H);orbs.forEach((o,i)=>{const x=(o.x+Math.sin(Date.now()*o.s+i)*.12)*W;const y=(o.y+Math.cos(Date.now()*o.s+i*2)*.1)*H;const g=ctx.createRadialGradient(x,y,0,x,y,o.r);g.addColorStop(0,`rgba(${o.c},.1)`);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,o.r,0,Math.PI*2);ctx.fill();});requestAnimationFrame(draw);}
+draw();
+function handleSubmit(e){
+  e.preventDefault();
+  const form=document.getElementById('contactForm');
+  const btn=form.querySelector('button[type="submit"]');
+  btn.innerHTML='Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
+  btn.disabled=true;
+  setTimeout(()=>{
+    form.style.display='none';
+    document.getElementById('successMsg').style.display='block';
+  },1500);
+}
+</script>
+</body>
+</html>
